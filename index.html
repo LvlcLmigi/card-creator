@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="Design card templates and make printable cards.">
+<title>Card Foundry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: a quiet workshop tool; the card is the only loud thing on screen.
+   IDEA: a print shop's layout table: the card sits on a cutting mat under a light.
+   PICTURE: the card itself, large, on a dotted mat, with crisp selection marks.
+   COLOUR and TYPE: graphite chrome, white card, proof-mark vermilion for focus and action; Inter throughout.
+   LAYOUT: tools and layers left, mat centre, inspector right; stacks below 900px. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#efeeea,#141416);--pane:light-dark(#fbfaf8,#1c1c1f);--raise:light-dark(#ffffff,#26262a);
+  --line:light-dark(#dedcd6,#2e2e33);--line2:light-dark(#cfccc4,#3a3a40);--ink:light-dark(#1d1c1a,#ececee);
+  --ink2:light-dark(#5d5a54,#a6a6ae);--ink3:light-dark(#8d8a83,#71717a);--mat:light-dark(#e3e1db,#0f0f11);
+  --dot:light-dark(#cdcac2,#26262b);--acc:#e0483e;--acc2:#c43a31;--accbg:light-dark(#fde8e6,#3a1d1b);
+  --sel:#2f7bf6;--ok:#2f9e5b;--warn:#d98a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--pane)}
+.brand{font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;margin-right:6px;white-space:nowrap}
+.brand i{width:14px;height:18px;border-radius:3px;background:var(--acc);display:inline-block;transform:rotate(-8deg);box-shadow:4px 2px 0 -1px var(--ink3)}
+.grow{flex:1}
+.btn{height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);background:var(--raise);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:var(--ink3)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btn.primary:hover{background:var(--acc2)}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.ghost:hover{background:var(--raise);border-color:var(--line2)}
+.btn.icon{width:34px;padding:0;justify-content:center}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.seg button:focus-visible,.tool:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--sel);outline-offset:1px}
+.tplbtn{max-width:280px;font-weight:600}
+.tplbtn span{overflow:hidden;text-overflow:ellipsis}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:2px;gap:2px}
+.seg button{border:0;background:transparent;height:28px;padding:0 11px;border-radius:7px;cursor:pointer;color:var(--ink2);white-space:nowrap}
+.seg button.on{background:var(--raise);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12);font-weight:600}
+.seg.wide{display:flex}.seg.wide button{flex:1;padding:0 6px;overflow:hidden;text-overflow:ellipsis}
+.save{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+.save.err{color:var(--acc)}
+</style>
+<header class="bar">
+  <div class="brand"><i></i>Card Foundry</div>
+  <button class="btn tplbtn" id="tplBtn" aria-haspopup="menu"><span id="tplName">Loading…</span><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  <div class="seg" id="modeSeg" role="tablist">
+    <button data-mode="design" role="tab">Design</button>
+    <button data-mode="cards" role="tab">Cards <span id="cardCount"></span></button>
+  </div>
+  <div class="grow"></div>
+  <span class="save" id="saveState"></span>
+  <button class="btn icon ghost" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M5 3 2 6l3 3M2.5 6H10a4 4 0 0 1 0 8H7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="btn icon ghost" id="redoBtn" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M11 3l3 3-3 3M13.5 6H6a4 4 0 0 0 0 8h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="btn" id="libBtn">Symbols &amp; fonts</button>
+  <button class="btn primary" id="exportBtn" aria-haspopup="menu">Export</button>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:248px minmax(0,1fr) 320px;height:calc(100% - 52px)}
+.pane{background:var(--pane);overflow:auto;display:flex;flex-direction:column}
+#left{border-right:1px solid var(--line)}#right{border-left:1px solid var(--line)}
+.sec{padding:14px 16px;border-bottom:1px solid var(--line)}
+.sec:last-child{border-bottom:0}
+.sec h3{margin:0 0 10px;font-size:12px;font-weight:600;color:var(--ink2);display:flex;align-items:center;gap:8px}
+.sec h3 .grow{flex:1}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 6px;border-radius:9px;border:1px solid var(--line);background:var(--raise);cursor:pointer;font-size:11.5px;color:var(--ink2)}
+.tool svg{width:18px;height:18px}
+.tool:hover{border-color:var(--ink3);color:var(--ink)}
+.tool.on{border-color:var(--acc);color:var(--acc);background:var(--accbg)}
+.tool kbd{font:10px Inter;color:var(--ink3)}
+.layers{list-style:none;margin:0;padding:0}
+.layer{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:7px;cursor:pointer;user-select:none}
+.layer:hover{background:var(--raise)}
+.layer.on{background:var(--accbg)}
+.layer .k{width:22px;height:22px;flex:none;border-radius:6px;display:grid;place-items:center;background:var(--bg);color:var(--ink2);font-size:11px;font-weight:700}
+.layer .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.layer .sub{font-size:11.5px;color:var(--ink3)}
+.layer .eye{border:0;background:none;cursor:pointer;color:var(--ink3);padding:2px;display:grid}
+.layer.off .nm{color:var(--ink3);text-decoration:line-through}
+.layer.drop{box-shadow:inset 0 2px 0 var(--sel)}
+.hint{font-size:12.5px;color:var(--ink3);margin:0}
+.cardlist{list-style:none;margin:0;padding:0 8px 8px}
+.crow{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;cursor:pointer}
+.crow:hover{background:var(--raise)}.crow.on{background:var(--accbg)}
+.crow canvas{flex:none;border-radius:3px;box-shadow:0 0 0 1px var(--line)}
+.crow .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .meta{font-size:11.5px;color:var(--ink3)}
+input[type=text],input[type=number],input[type=search],select,textarea{width:100%;height:32px;border:1px solid var(--line2);background:var(--raise);border-radius:7px;padding:0 9px;font-size:13.5px}
+textarea{height:auto;padding:8px 9px;resize:vertical;line-height:1.45;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+input[type=color]{width:34px;height:32px;padding:2px;border:1px solid var(--line2);border-radius:7px;background:var(--raise);cursor:pointer;flex:none}
+input[type=range]{width:100%;accent-color:var(--acc)}
+input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
+label.f{display:block;font-size:12px;color:var(--ink2);margin-bottom:4px}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.row>.nf{flex:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fld{margin-bottom:10px}
+.fld:last-child{margin-bottom:0}
+.unit{position:relative}.unit input{padding-right:30px}
+.unit span{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:11.5px;color:var(--ink3);pointer-events:none}
+.check{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px}
+.muted{color:var(--ink3);font-size:12px}
+.kbd{font:11px Inter;border:1px solid var(--line2);border-radius:4px;padding:0 4px;color:var(--ink2)}
+.warnline{font-size:12px;color:var(--warn);margin-top:6px}
+.rt{border:1px solid var(--line2);border-radius:8px;background:var(--raise);overflow:hidden}
+.rt:focus-within{border-color:var(--sel)}
+.rtbar{display:flex;gap:0;padding:3px;border-bottom:1px solid var(--line);background:var(--pane);flex-wrap:nowrap;overflow:hidden}
+.rtbar button{border:0;background:none;height:26px;min-width:24px;padding:0 5px;flex:none;border-radius:5px;cursor:pointer;color:var(--ink2);font-size:12.5px}
+.rtbar button:hover{background:var(--raise);color:var(--ink)}
+.rt textarea{border:0;border-radius:0;min-height:76px;background:transparent}
+.rt textarea:focus-visible{outline:0}
+.imgfield{display:flex;gap:10px;align-items:center;border:1px dashed var(--line2);border-radius:8px;padding:8px}
+.imgfield.drag{border-color:var(--acc);background:var(--accbg)}
+.imgfield canvas{flex:none;border-radius:5px;background:var(--bg)}
+.imgfield .act{display:flex;flex-direction:column;gap:6px;flex:1}
+</style>
+<main id="app">
+  <aside class="pane" id="left"></aside>
+
+  <style>
+  #stageWrap{position:relative;min-height:0;overflow:hidden}
+  #stage{position:absolute;inset:0;overflow:auto;background:var(--mat);background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:16px 16px;display:flex}
+  #mat{margin:auto;padding:56px;position:relative}
+  #cardWrap{position:relative;filter:drop-shadow(0 10px 22px rgba(0,0,0,.22)) drop-shadow(0 2px 4px rgba(0,0,0,.14))}
+  #cv{display:block}
+  #overlay{position:absolute;inset:0;touch-action:none}
+  #overlay.drawing,#overlay.drawing .box{cursor:crosshair!important}
+  .box{position:absolute;outline:1px dashed transparent;outline-offset:0}
+  #overlay.design .box{cursor:move}
+  #overlay.design .box:hover{outline-color:rgba(47,123,246,.6)}
+  #overlay.cards .box{cursor:pointer}
+  #overlay.cards .box:hover{outline:1.5px solid rgba(47,123,246,.55)}
+  .box.sel{outline:1.5px solid var(--sel)!important}
+  .box.drag{outline:2px solid var(--acc)!important;background:rgba(224,72,62,.12)}
+  .box .tag{position:absolute;left:-1.5px;bottom:100%;margin-bottom:4px;background:var(--sel);color:#fff;font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;white-space:nowrap;pointer-events:none}
+  .box .over{position:absolute;right:-1px;top:-1px;background:var(--warn);color:#fff;font-size:10.5px;font-weight:700;padding:0 5px;border-radius:0 0 0 5px;pointer-events:none}
+  .h{position:absolute;width:10px;height:10px;background:#fff;border:1.5px solid var(--sel);border-radius:2px;margin:-5px 0 0 -5px;z-index:2}
+  .h[data-h=nw],.h[data-h=se]{cursor:nwse-resize}.h[data-h=ne],.h[data-h=sw]{cursor:nesw-resize}
+  .h[data-h=n],.h[data-h=s]{cursor:ns-resize}.h[data-h=e],.h[data-h=w]{cursor:ew-resize}
+  .guide{position:absolute;background:var(--acc);pointer-events:none;z-index:3}
+  .drawbox{position:absolute;border:1.5px dashed var(--acc);background:rgba(224,72,62,.08);pointer-events:none}
+  .dims{position:absolute;background:var(--ink);color:var(--bg);font-size:11px;padding:1px 6px;border-radius:4px;pointer-events:none;white-space:nowrap;z-index:4}
+  #zoombar{position:absolute;left:12px;bottom:12px;display:flex;gap:4px;align-items:center;background:var(--pane);border:1px solid var(--line);border-radius:10px;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  #zoombar .btn{height:28px}
+  #zoombar .z{min-width:52px;text-align:center;font-size:12.5px;color:var(--ink2)}
+  #zoombar select{height:28px;width:auto;max-width:210px;font-size:12.5px}
+  #stageHint{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--pane);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px;color:var(--ink2);white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5}
+  .nav.prev{left:12px}.nav.next{right:12px}
+  </style>
+  <section id="stageWrap">
+    <div id="stage" aria-label="Card"><div id="mat"><div id="cardWrap"><canvas id="cv"></canvas><div id="overlay"></div></div></div></div>
+  </section>
+
+  <aside class="pane" id="right"></aside>
+</main>
+
+<style>
+#empty{position:fixed;inset:52px 0 0;background:var(--bg);display:none;place-items:center;padding:24px;overflow:auto}
+#empty.on{display:grid}
+.welcome{max-width:760px;width:100%}
+.welcome h1{font-size:34px;line-height:1.08;margin:0 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.welcome p{color:var(--ink2);margin:0 0 26px;font-size:16px;max-width:60ch}
+.starters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.starter{border:1px solid var(--line);background:var(--pane);border-radius:14px;padding:16px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:10px}
+.starter:hover{border-color:var(--acc)}
+.starter canvas{align-self:center;border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.16)}
+.starter b{font-size:15px}.starter span{color:var(--ink2);font-size:13px}
+@media(max-width:700px){.starters{grid-template-columns:1fr}}
+.menu{position:fixed;z-index:50;min-width:200px;max-width:320px;max-height:70vh;overflow:auto;background:var(--raise);border:1px solid var(--line2);border-radius:10px;padding:5px;box-shadow:0 12px 32px rgba(0,0,0,.22)}
+.menu button.mi{display:flex;width:100%;gap:10px;align-items:center;border:0;background:none;padding:7px 10px;border-radius:7px;cursor:pointer;text-align:left}
+.menu button.mi:hover,.menu button.mi:focus-visible{background:var(--bg);outline:0}
+.menu button.mi .h2{margin-left:auto;font-size:12px;color:var(--ink3)}
+.menu button.mi.on{font-weight:600}
+.menu button.mi.danger{color:var(--acc)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
+.menu .mh{font-size:11.5px;color:var(--ink3);padding:6px 10px 2px}
+.swatches{display:grid;grid-template-columns:repeat(8,22px);gap:6px;padding:8px}
+.swatches button{width:22px;height:22px;border-radius:5px;border:1px solid rgba(0,0,0,.15);cursor:pointer}
+.symgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px}
+.symgrid button{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;border-radius:7px;padding:6px 2px;cursor:pointer;font-size:11px;color:var(--ink2)}
+.symgrid button:hover{background:var(--bg)}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(10,10,12,.45);display:none;place-items:center;padding:20px}
+.modal.on{display:grid}
+.sheet{background:var(--pane);border-radius:16px;width:min(640px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;box-shadow:0 24px 64px rgba(0,0,0,.35)}
+.sheet.wide{width:min(900px,100%)}
+.sheet header{padding:18px 22px 6px;display:flex;align-items:center;gap:10px}
+.sheet header h2{margin:0;font-size:19px;flex:1}
+.sheet .body{padding:10px 22px 18px;overflow:auto}
+.sheet footer{padding:12px 22px 18px;display:flex;gap:8px;justify-content:flex-end;border-top:1px solid var(--line)}
+.sheet footer .left{margin-right:auto}
+.toast{position:fixed;right:18px;bottom:18px;z-index:70;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);transform:translateY(140%);transition:transform .2s;max-width:min(460px,calc(100vw - 36px))}
+.toast.on{transform:none}
+.toast button{border:0;background:none;color:#ff8a80;font-weight:700;cursor:pointer;padding:4px 6px}
+.helptbl{width:100%;border-collapse:collapse;font-size:13px}
+.helptbl td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.helptbl td:first-child{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--ink);white-space:nowrap}
+.helptbl td:last-child{color:var(--ink2)}
+.maptbl{width:100%;border-collapse:collapse;font-size:13px}
+.maptbl td,.maptbl th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.maptbl th{font-weight:600;color:var(--ink2);font-size:12px}
+.lib{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px}
+.liblist{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;max-height:360px;overflow:auto}
+.liblist li{display:flex;align-items:center;gap:10px;padding:7px 10px;cursor:pointer;border-bottom:1px solid var(--line)}
+.liblist li:last-child{border-bottom:0}
+.liblist li.on{background:var(--accbg)}
+@media(max-width:900px){
+  body{overflow:auto}
+  main{grid-template-columns:1fr;height:auto}
+  #stageWrap{min-height:62vh}
+  #left,#right{border:0;border-top:1px solid var(--line)}
+  #left{order:2}#right{order:3}
+  .bar{flex-wrap:wrap;height:auto;padding:8px 12px}
+  #empty{inset:0;position:fixed;top:auto;height:calc(100% - 100px)}
+  .lib{grid-template-columns:1fr}
+}
+</style>
+<div id="empty"></div>
+<div class="menu" id="menu" role="menu" hidden></div>
+<div class="modal" id="modal"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastAct" hidden>Undo</button></div>
+<input type="file" id="filePick" hidden>
+
+<script src="render.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

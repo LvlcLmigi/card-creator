@@ -1,0 +1,37 @@
+# Card Foundry
+
+A card template designer, live at **https://cardcreator.volbeat.vip**.
+
+Draw boxes on a blank card, give each one a job (text, image or shape), save it as a
+template, then fill in cards from it. Exports single PNGs at 300 dpi, a ZIP of every
+card, or a print-ready PDF sheet with crop marks.
+
+## Where things are saved
+
+Everything you make is saved in your own browser (IndexedDB), pictures included.
+Nothing is uploaded anywhere. Use **Export → Back up templates and cards** to keep a copy or to
+move your work to another computer or browser.
+
+On a browser's first visit the app loads `library.json`: the starting templates, cards
+and symbols. Its pictures are in `images/`. To change what new visitors start with,
+export a backup from the app, replace `library.json` with it, and commit. (Pictures in a
+backup are embedded in the file, so you don't need to update `images/`.)
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | Page layout and styles |
+| `render.js` | Card drawing engine: rich text, symbols, images |
+| `app.js` | The editor |
+| `library.json` | Starting library for new visitors |
+| `images/` | Symbol pictures used by `library.json` |
+| `CNAME` | The custom domain for GitHub Pages |
+
+## Text formatting cheatsheet
+
+`**bold**` · `*italic*` · `__underline__` · `~~strike~~` · `[size=12]…[/size]` ·
+`[font=Cinzel]…[/font]` · `[color=#d23a3a]…[/color]` · `[caps]…[/caps]` ·
+`# heading` · `> flavour line` · `- bullet` · `---` (rule) ·
+`[center]` / `[right]` / `[justify]` at the start of a line ·
+`{Soul}` symbol · `{2}` number pip · `{{name}}` another field's value
