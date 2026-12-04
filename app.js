@@ -68,7 +68,7 @@ function syncView() {
   L.regions = regs;
 }
 const LAYOUT_WORDS = { x: 'position', y: 'position', w: 'size', h: 'size', shape: 'shape', radius: 'corners', fill: 'fill', fillA: 'fill', stroke: 'border', strokeW: 'border', hidden: 'hidden', hideEmpty: 'hide-when-blank',
-  'text.content': 'text', 'text.sample': 'sample', 'text.def': 'default', 'text.font': 'font', 'text.size': 'text size', 'text.color': 'text colour', 'text.bold': 'bold', 'text.italic': 'italic', 'text.align': 'alignment', 'text.valign': 'alignment', 'text.lh': 'line spacing', 'text.pad': 'padding', 'text.fit': 'shrink to fit', 'text.min': 'shrink to fit', 'text.paraGap': 'spacing', 'image.ref': 'picture', 'image.fit': 'picture fit', 'image.align': 'picture position', 'image.valign': 'picture position', fade: 'fade', blur: 'frosted glass' };
+  'text.content': 'text', 'text.sample': 'sample', 'text.def': 'default', 'text.font': 'font', 'text.size': 'text size', 'text.color': 'text colour', 'text.bold': 'bold', 'text.italic': 'italic', 'text.align': 'alignment', 'text.valign': 'alignment', 'text.lh': 'line spacing', 'text.pad': 'padding', 'text.fit': 'shrink to fit', 'text.min': 'shrink to fit', 'text.paraGap': 'spacing', 'text.effect': 'text effect', 'text.effectColor': 'text effect', 'text.effectSize': 'text effect', 'image.ref': 'picture', 'image.fit': 'picture fit', 'image.align': 'picture position', 'image.valign': 'picture position', fade: 'fade', blur: 'frosted glass' };
 const diffWords = (d) => [...new Set(Object.entries(d).flatMap(([k, v]) => ((k === 'text' || k === 'image') ? Object.keys(v).map((kk) => LAYOUT_WORDS[k + '.' + kk] || kk) : [LAYOUT_WORDS[k] || k])))];
 const region = () => { const t = tpl(); return t && t.regions.find((r) => r.id === S.sel); };
 const cardsOf = (t) => S.cards.filter((c) => c.templateId === (t && t.id));
@@ -1155,6 +1155,9 @@ function renderRight() {
     <div class="grid2 fld"><div><label class="f">Size</label>${numHTML('text.size', tx.size, 'pt', 0.5, 2)}</div><div><label class="f">Colour</label>${colorHTML('text.color', tx.color)}</div></div>
     <div class="row fld"><div class="seg wide"><button type="button" data-tog="text.bold" class="${tx.bold ? 'on' : ''}"><b>Bold</b></button><button type="button" data-tog="text.italic" class="${tx.italic ? 'on' : ''}"><i>Italic</i></button></div></div>
     <div class="fld"><label class="f">Align</label>${segHTML('text.align', [['left', 'Left'], ['center', 'Centre'], ['right', 'Right'], ['justify', 'Justify']], tx.align)}</div>
+    <div class="fld"><label class="f">Effect <span class="muted">— helps text read over art</span></label>${segHTML('text.effect', [['none', 'None'], ['shadow', 'Shadow'], ['outline', 'Outline'], ['glow', 'Glow']], tx.effect || 'none')}</div>
+    ${tx.effect && tx.effect !== 'none' ? `<div class="grid2 fld"><div><label class="f">Effect colour</label>${colorHTML('text.effectColor', tx.effectColor || (tx.effect === 'shadow' ? '#000000' : '#ffffff'))}</div>
+      <div><label class="f">${tx.effect === 'outline' ? 'Thickness' : 'Spread'}</label>${rangeHTML('text.effectSize', tx.effectSize ?? (tx.effect === 'outline' ? 0.3 : tx.effect === 'glow' ? 0.9 : 0.5), 0, 2, 0.05, (v) => toU(+v) + ' ' + U())}</div></div>` : ''}
     <div class="fld"><label class="f">Vertical</label>${segHTML('text.valign', [['top', 'Top'], ['middle', 'Middle'], ['bottom', 'Bottom']], tx.valign)}</div>
     <div class="grid2 fld"><div><label class="f">Line spacing</label>${numHTML('text.lh', tx.lh, '×', 0.05, 0.6)}</div><div><label class="f">Padding</label>${numHTML('text.pad', tx.pad, 'len', 0.5, 0)}</div></div>
     <label class="check fld"><input type="checkbox" data-f="text.fit"${tx.fit ? ' checked' : ''}> Shrink long text to fit</label>
@@ -1264,7 +1267,7 @@ function bindInspector(root, obj) {
     el.addEventListener('change', () => apply(true));
     if (el.type === 'range') {
       const out = root.querySelector(`[data-show="${path}"]`);
-      if (out) el.addEventListener('input', () => { const v = +el.value; out.textContent = path === 'blur' ? (v ? toU(v) + ' ' + U() : 'Off') : pct(v); });
+      if (out) el.addEventListener('input', () => { const v = +el.value; out.textContent = path === 'blur' ? (v ? toU(v) + ' ' + U() : 'Off') : path === 'text.effectSize' ? toU(v) + ' ' + U() : pct(v); });
     }
   });
   $$('[data-seg]', root).forEach((seg) => $$('button', seg).forEach((b) => b.onclick = () => {

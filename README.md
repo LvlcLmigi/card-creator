@@ -27,6 +27,14 @@ every card sharing a layout shares it), and a per-card **Character** cut-out (a 
 PNG) whose box is larger than the background, so the figure can break past its edges while
 staying behind the rules panel and text. Backgrounds live in `images/backgrounds/`.
 
+## Character — Full Art v3
+
+The art runs behind the rules down to a white stats strip. A dark frosted panel fades up
+into the art behind white rules text; the name has a white outline so a character's head can
+pass behind it. Backgrounds are muted hex-pattern wallpapers in `images/wallpapers/`.
+
+Text boxes can have a **shadow**, **outline** or **glow** (Text style → Effect).
+
 ## Where things are saved
 
 Everything you make is saved in your own browser (IndexedDB), pictures included.

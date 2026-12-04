@@ -450,10 +450,12 @@
     return { lines, height: y };
   }
 
-  function drawLines(ctx, lay, x0, y0, width, align) {
+  // outline: if given {w, color}, draws only a round-joined stroke behind each word (the outline pass)
+  function drawLines(ctx, lay, x0, y0, width, align, outline) {
     for (const ln of lay.lines) {
       if (ln.spacer) continue;
       if (ln.rule) {
+        if (outline) continue;
         ctx.fillStyle = ln.color;
         ctx.fillRect(x0, y0 + ln.y + ln.h / 2 - Math.max(0.6, ln.h * 0.04) / 2, width, Math.max(0.6, ln.h * 0.04));
         continue;
@@ -469,7 +471,7 @@
         if (gaps) extra = spare / gaps;
       }
       const base = y0 + ln.baseline;
-      if (ln.bulletHere) {
+      if (ln.bulletHere && !outline) {
         ctx.fillStyle = (ln.items[0] && ln.items[0].seg.run.color) || '#000';
         ctx.beginPath();
         ctx.arc(x0 + ln.bulletPx * 0.38, base - ln.bulletPx * 0.3, ln.bulletPx * 0.13, 0, Math.PI * 2);
@@ -480,10 +482,20 @@
         if (it.gap) {
           const gw = it.gap + (it.gap ? extra : 0);
           const sr = it.space && it.space.run;
-          if (sr && (sr.u || sr.s)) decorate(ctx, sr, x, base, gw, it.space.px);
+          if (sr && (sr.u || sr.s) && !outline) decorate(ctx, sr, x, base, gw, it.space.px);
           x += gw;
         }
-        if (seg.sym) {
+        if (outline) {
+          if (seg.sym) {
+            const d = seg.px * 0.92;
+            ctx.beginPath(); ctx.arc(x + seg.w / 2, base - seg.px * 0.34, d / 2 + outline.w / 2, 0, Math.PI * 2);
+            ctx.fillStyle = outline.color; ctx.fill();
+          } else {
+            ctx.font = seg.font; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+            ctx.lineJoin = 'round'; ctx.miterLimit = 2; ctx.lineWidth = outline.w; ctx.strokeStyle = outline.color;
+            ctx.strokeText(seg.text, x, base);
+          }
+        } else if (seg.sym) {
           drawSymbol(ctx, seg.sym, x, base, seg.px);
         } else {
           ctx.font = seg.font;
@@ -526,7 +538,27 @@
     let y = box.y;
     if (style.valign === 'middle') y += (box.h - lay.height) / 2;
     else if (style.valign === 'bottom') y += box.h - lay.height;
-    drawLines(ctx, lay, box.x, y, box.w, style.align || 'left');
+    // text effects: style.effect = shadow | outline | glow, effectColor (hex), effectSize (mm)
+    const fx = style.effect && style.effect !== 'none' ? style.effect : null;
+    if (fx) {
+      const m = ctx.getTransform ? ctx.getTransform() : { a: 1 };
+      const sz = Math.max(0, style.effectSize == null ? (fx === 'outline' ? 0.3 : fx === 'glow' ? 0.9 : 0.5) : +style.effectSize) * pxPerMM;
+      const col = style.effectColor || (fx === 'outline' ? '#ffffff' : fx === 'glow' ? '#ffffff' : '#000000');
+      ctx.save();
+      if (fx === 'outline') {
+        drawLines(ctx, lay, box.x, y, box.w, style.align || 'left', { w: sz * 2, color: col });
+        ctx.restore();
+        drawLines(ctx, lay, box.x, y, box.w, style.align || 'left');
+      } else {
+        ctx.shadowColor = hexA(col, fx === 'glow' ? 0.95 : 0.8);
+        ctx.shadowBlur = sz * (m.a || 1) * (fx === 'glow' ? 1.6 : 1.4);
+        ctx.shadowOffsetX = fx === 'glow' ? 0 : sz * 0.35 * (m.a || 1);
+        ctx.shadowOffsetY = fx === 'glow' ? 0 : sz * 0.55 * (m.a || 1);
+        drawLines(ctx, lay, box.x, y, box.w, style.align || 'left');
+        if (fx === 'glow') drawLines(ctx, lay, box.x, y, box.w, style.align || 'left');
+        ctx.restore();
+      }
+    } else drawLines(ctx, lay, box.x, y, box.w, style.align || 'left');
     return { overflow: lay.height > box.h + 0.5, k, height: lay.height };
   };
 
