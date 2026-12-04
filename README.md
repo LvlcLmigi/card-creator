@@ -20,6 +20,13 @@ with fading edges, or a solid centre fading outward. Set how faint the far end g
 where the fade starts and stops. **Frosted glass** blurs the art behind the box. Text always
 stays solid; an image box's picture fades with it.
 
+## Character — Full Art v2
+
+Two art layers: a **Background** that belongs to the layout (each colour has its own, so
+every card sharing a layout shares it), and a per-card **Character** cut-out (a transparent
+PNG) whose box is larger than the background, so the figure can break past its edges while
+staying behind the rules panel and text. Backgrounds live in `images/backgrounds/`.
+
 ## Where things are saved
 
 Everything you make is saved in your own browser (IndexedDB), pictures included.

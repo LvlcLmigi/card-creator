@@ -738,7 +738,10 @@
       const sc = fit === 'cover' ? Math.max(w / im.width, h / im.height) : Math.min(w / im.width, h / im.height);
       dw = im.width * sc; dh = im.height * sc;
     }
-    drawImageHQ(g, im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    // where the picture sits when it doesn't fill the box exactly (or which part shows when it overflows)
+    const ax = { left: 0, center: 0.5, right: 1 }[(r.image && r.image.align) || 'center'] ?? 0.5;
+    const ay = { top: 0, middle: 0.5, bottom: 1 }[(r.image && r.image.valign) || 'middle'] ?? 0.5;
+    drawImageHQ(g, im, x + (w - dw) * ax, y + (h - dh) * ay, dw, dh);
   }
   function drawBoxText(ctx, r, val, x, y, w, h, s) {
     const t = r.text, pad = (+t.pad || 0) * s;

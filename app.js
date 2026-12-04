@@ -68,7 +68,7 @@ function syncView() {
   L.regions = regs;
 }
 const LAYOUT_WORDS = { x: 'position', y: 'position', w: 'size', h: 'size', shape: 'shape', radius: 'corners', fill: 'fill', fillA: 'fill', stroke: 'border', strokeW: 'border', hidden: 'hidden', hideEmpty: 'hide-when-blank',
-  'text.content': 'text', 'text.sample': 'sample', 'text.def': 'default', 'text.font': 'font', 'text.size': 'text size', 'text.color': 'text colour', 'text.bold': 'bold', 'text.italic': 'italic', 'text.align': 'alignment', 'text.valign': 'alignment', 'text.lh': 'line spacing', 'text.pad': 'padding', 'text.fit': 'shrink to fit', 'text.min': 'shrink to fit', 'text.paraGap': 'spacing', 'image.ref': 'picture', 'image.fit': 'picture fit', fade: 'fade', blur: 'frosted glass' };
+  'text.content': 'text', 'text.sample': 'sample', 'text.def': 'default', 'text.font': 'font', 'text.size': 'text size', 'text.color': 'text colour', 'text.bold': 'bold', 'text.italic': 'italic', 'text.align': 'alignment', 'text.valign': 'alignment', 'text.lh': 'line spacing', 'text.pad': 'padding', 'text.fit': 'shrink to fit', 'text.min': 'shrink to fit', 'text.paraGap': 'spacing', 'image.ref': 'picture', 'image.fit': 'picture fit', 'image.align': 'picture position', 'image.valign': 'picture position', fade: 'fade', blur: 'frosted glass' };
 const diffWords = (d) => [...new Set(Object.entries(d).flatMap(([k, v]) => ((k === 'text' || k === 'image') ? Object.keys(v).map((kk) => LAYOUT_WORDS[k + '.' + kk] || kk) : [LAYOUT_WORDS[k] || k])))];
 const region = () => { const t = tpl(); return t && t.regions.find((r) => r.id === S.sel); };
 const cardsOf = (t) => S.cards.filter((c) => c.templateId === (t && t.id));
@@ -1166,6 +1166,9 @@ function renderRight() {
       : `<div class="fld"><label class="f">Default image <span class="muted">— optional</span></label>${imgFieldHTML('rImg', r.image.ref)}</div>
          <label class="check fld"><input type="checkbox" data-f="hideEmpty"${r.hideEmpty ? ' checked' : ''}> Hide the box when a card has no image</label>`}
     <div class="fld"><label class="f">Fit</label>${segHTML('image.fit', [['cover', 'Fill'], ['contain', 'Fit inside'], ['stretch', 'Stretch']], r.image.fit)}</div>
+    ${r.image.fit !== 'stretch' ? `<div class="fld"><div><label class="f">Across</label>${segHTML('image.align', [['left', 'Left'], ['center', 'Centre'], ['right', 'Right']], r.image.align || 'center')}</div>
+      <div style="margin-top:10px"><label class="f">Up and down</label>${segHTML('image.valign', [['top', 'Top'], ['middle', 'Middle'], ['bottom', 'Bottom']], r.image.valign || 'middle')}</div></div>
+    <p class="hint">${r.image.fit === 'contain' ? 'Where the whole picture sits in the box. For a cut-out character, Bottom keeps their feet on the ground.' : 'Which part of the picture stays in view when it’s cropped.'}</p>` : ''}
   </div>` : ''}
   <div class="sec"><h3>Box</h3>
     <div class="fld"><label class="f">Shape</label>${segHTML('shape', [['rect', 'Square'], ['round', 'Rounded'], ['ellipse', 'Oval']], r.shape)}</div>
