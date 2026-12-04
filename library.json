@@ -1357,6 +1357,341 @@
    ],
    "created": 1796420000000,
    "updated": 1796420000000
+  },
+  {
+   "id": "resourcetpl2",
+   "name": "Resource v2",
+   "w": 63,
+   "h": 88,
+   "radius": 3,
+   "bg": "#ffffff",
+   "grid": 1,
+   "regions": [
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 83,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "r2frame0001",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "frame",
+     "keyAuto": true,
+     "kind": "shape",
+     "label": "Frame",
+     "radius": 2,
+     "shape": "round",
+     "source": "fixed",
+     "stroke": "#1b1b1b",
+     "strokeW": 0.8,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 58,
+     "x": 2.5,
+     "y": 2.5
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 75.5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "r2art000001",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "art",
+     "keyAuto": true,
+     "kind": "image",
+     "label": "Art",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "#1b1b1b",
+     "strokeW": 0.4,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 53,
+     "x": 5,
+     "y": 5
+    },
+    {
+     "fill": "#000000",
+     "fillA": 0.85,
+     "h": 8,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "r2name00001",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "name",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Name",
+     "radius": 1.2,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "center",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 8,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Mind Stone",
+      "size": 14,
+      "valign": "middle"
+     },
+     "w": 53,
+     "x": 5,
+     "y": 7,
+     "fade": {
+      "type": "hband",
+      "to": 0,
+      "start": 0.5,
+      "end": 1
+     }
+    },
+    {
+     "fill": "#1b1b1b",
+     "fillA": 0.8,
+     "h": 5.5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "r2type00001",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "type",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Type",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1.2,
+      "paraGap": 0,
+      "sample": "Resource — Infinity Stone",
+      "size": 9,
+      "valign": "middle"
+     },
+     "w": 53,
+     "x": 5,
+     "y": 72.5,
+     "fade": {
+      "type": "right",
+      "to": 0,
+      "start": 0.45,
+      "end": 1
+     },
+     "sample": "Resource — Infinity Stone"
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 3.6,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "r2code00001",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "code",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Code",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "center",
+      "bold": false,
+      "color": "#8a867e",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "MBS-R01",
+      "size": 5.5,
+      "valign": "bottom"
+     },
+     "w": 19,
+     "x": 22,
+     "y": 81
+    }
+   ],
+   "created": 1796430000000,
+   "updated": 1796430000000,
+   "layouts": [
+    {
+     "id": "r2mind",
+     "name": "Mind",
+     "tpl": {},
+     "regions": {
+      "r2type00001": {
+       "fill": "#593a0c",
+       "fillA": 0.88
+      },
+      "r2frame0001": {
+       "stroke": "#593a0c"
+      },
+      "r2art000001": {
+       "stroke": "#593a0c"
+      }
+     }
+    },
+    {
+     "id": "r2power",
+     "name": "Power",
+     "tpl": {},
+     "regions": {
+      "r2type00001": {
+       "fill": "#4b0c59",
+       "fillA": 0.88
+      },
+      "r2frame0001": {
+       "stroke": "#4b0c59"
+      },
+      "r2art000001": {
+       "stroke": "#4b0c59"
+      }
+     }
+    },
+    {
+     "id": "r2reality",
+     "name": "Reality",
+     "tpl": {},
+     "regions": {
+      "r2type00001": {
+       "fill": "#59140c",
+       "fillA": 0.88
+      },
+      "r2frame0001": {
+       "stroke": "#59140c"
+      },
+      "r2art000001": {
+       "stroke": "#59140c"
+      }
+     }
+    },
+    {
+     "id": "r2soul",
+     "name": "Soul",
+     "tpl": {},
+     "regions": {
+      "r2type00001": {
+       "fill": "#59240c",
+       "fillA": 0.88
+      },
+      "r2frame0001": {
+       "stroke": "#59240c"
+      },
+      "r2art000001": {
+       "stroke": "#59240c"
+      }
+     }
+    },
+    {
+     "id": "r2space",
+     "name": "Space",
+     "tpl": {},
+     "regions": {
+      "r2type00001": {
+       "fill": "#0c3b59",
+       "fillA": 0.88
+      },
+      "r2frame0001": {
+       "stroke": "#0c3b59"
+      },
+      "r2art000001": {
+       "stroke": "#0c3b59"
+      }
+     }
+    },
+    {
+     "id": "r2time",
+     "name": "Time",
+     "tpl": {},
+     "regions": {
+      "r2type00001": {
+       "fill": "#0c5929",
+       "fillA": 0.88
+      },
+      "r2frame0001": {
+       "stroke": "#0c5929"
+      },
+      "r2art000001": {
+       "stroke": "#0c5929"
+      }
+     }
+    }
+   ]
   }
  ],
  "cards": [
@@ -1500,6 +1835,102 @@
    "updated": 1796420000000,
    "values": {
     "name": "Time Stone",
+    "art": {
+     "url": "images/resources/res-time.jpg"
+    }
+   }
+  },
+  {
+   "id": "res2cardmind",
+   "templateId": "resourcetpl2",
+   "layout": "r2mind",
+   "created": 1796430000000,
+   "order": 1796430000000,
+   "updated": 1796430000000,
+   "values": {
+    "name": "Mind Stone",
+    "type": "Resource — Infinity Stone",
+    "code": "MBS-R01",
+    "art": {
+     "url": "images/resources/res-mind.jpg"
+    }
+   }
+  },
+  {
+   "id": "res2cardpower",
+   "templateId": "resourcetpl2",
+   "layout": "r2power",
+   "created": 1796430000001,
+   "order": 1796430000001,
+   "updated": 1796430000000,
+   "values": {
+    "name": "Power Stone",
+    "type": "Resource — Infinity Stone",
+    "code": "MBS-R02",
+    "art": {
+     "url": "images/resources/res-power.jpg"
+    }
+   }
+  },
+  {
+   "id": "res2cardreality",
+   "templateId": "resourcetpl2",
+   "layout": "r2reality",
+   "created": 1796430000002,
+   "order": 1796430000002,
+   "updated": 1796430000000,
+   "values": {
+    "name": "Reality Stone",
+    "type": "Resource — Infinity Stone",
+    "code": "MBS-R03",
+    "art": {
+     "url": "images/resources/res-reality.jpg"
+    }
+   }
+  },
+  {
+   "id": "res2cardsoul",
+   "templateId": "resourcetpl2",
+   "layout": "r2soul",
+   "created": 1796430000003,
+   "order": 1796430000003,
+   "updated": 1796430000000,
+   "values": {
+    "name": "Soul Stone",
+    "type": "Resource — Infinity Stone",
+    "code": "MBS-R04",
+    "art": {
+     "url": "images/resources/res-soul.jpg"
+    }
+   }
+  },
+  {
+   "id": "res2cardspace",
+   "templateId": "resourcetpl2",
+   "layout": "r2space",
+   "created": 1796430000004,
+   "order": 1796430000004,
+   "updated": 1796430000000,
+   "values": {
+    "name": "Space Stone",
+    "type": "Resource — Infinity Stone",
+    "code": "MBS-R05",
+    "art": {
+     "url": "images/resources/res-space.jpg"
+    }
+   }
+  },
+  {
+   "id": "res2cardtime",
+   "templateId": "resourcetpl2",
+   "layout": "r2time",
+   "created": 1796430000005,
+   "order": 1796430000005,
+   "updated": 1796430000000,
+   "values": {
+    "name": "Time Stone",
+    "type": "Resource — Infinity Stone",
+    "code": "MBS-R06",
     "art": {
      "url": "images/resources/res-time.jpg"
     }
