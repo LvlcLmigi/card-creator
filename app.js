@@ -577,6 +577,11 @@ $('#tplBtn').onclick = (e) => {
   S.templates.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach((t) => items.push({
     label: t.name, hint: `${cardsOf(t).length} cards`, on: t.id === S.tplId, action: () => openTemplate(t.id),
   }));
+  const extra = ((siteLibrary && siteLibrary.templates) || []).filter((x) => !S.templates.some((y) => y.id === x.id));
+  if (extra.length) {
+    items.push('-', { head: 'From the site’s library' });
+    extra.forEach((x) => items.push({ label: 'Add “' + x.name + '”', hint: (x.layouts || []).length ? `${x.layouts.length} layouts` : '', action: () => addLibraryTemplate(x) }));
+  }
   items.push('-', { label: 'New template…', action: newTemplateDialog });
   if (tpl()) {
     items.push({ label: 'Duplicate this template', action: duplicateTemplate });
@@ -584,6 +589,15 @@ $('#tplBtn').onclick = (e) => {
   }
   openItems(e.currentTarget, items);
 };
+// Templates published with the site (library.json) that this browser doesn't have yet
+let siteLibrary = null;
+function loadSiteLibrary() { Store.seed().then((d) => { siteLibrary = d; }).catch(() => {}); }
+function addLibraryTemplate(x) {
+  const t = clone(x); t.updated = Date.now();
+  S.templates.push(t); saveTpl(t);
+  openTemplate(t.id);
+  toast(`Added “${t.name}”. To move a card onto it, use the Template menu on the card.`);
+}
 function openTemplate(id) {
   commit(true);
   S.tplId = id; S.sel = null; S.previewCard = ''; S.tool = 'select'; S.layout = null; S.view = null;
@@ -1426,6 +1440,7 @@ function renderCardForm() {
   R.innerHTML = `<div class="sec"><h3>${esc(cardLabel(c, t))}<span class="grow"></span>
       <button class="btn icon ghost" id="cDup" title="Duplicate card" aria-label="Duplicate card"><svg width="15" height="15" viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
       <button class="btn icon ghost" id="cDel" title="Delete card" aria-label="Delete card"><svg width="15" height="15" viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.7 9h5.6l.7-9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></h3>
+    ${S.templates.length > 1 ? `<div class="fld"><label class="f" for="cTpl">Template</label><select id="cTpl">${S.templates.map((x) => `<option value="${x.id}"${x.id === c.templateId ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>` : ''}
     ${layoutsOf(t).length ? `<div class="fld"><label class="f" for="cLayout">Layout</label><select id="cLayout"><option value="">Base</option>${layoutsOf(t).map((l) => `<option value="${l.id}"${c.layout === l.id ? ' selected' : ''}>${esc(l.name)}</option>`).join('')}</select></div>` : ''}
     ${fr.length ? '' : '<p class="hint">This template has nothing that changes per card. In Design, set a box to “Changes per card”.</p>'}
     ${fr.map((r) => r.kind === 'image'
@@ -1435,6 +1450,21 @@ function renderCardForm() {
   </div>`;
   $('#cDup').onclick = duplicateCard;
   $('#cDel').onclick = deleteCard;
+  const ct = $('#cTpl');
+  if (ct) ct.onchange = () => {
+    const to = S.templates.find((x) => x.id === ct.value); if (!to) return;
+    const from = baseTpl();
+    // fields carry over by key; anything the new template lacks is kept on the card, just not shown
+    const gone = fieldRegions(from).filter((r) => !CF.isEmpty(c.values[r.key]) && !fieldRegions(to).some((q) => q.key === r.key)).map((r) => r.label);
+    c.templateId = to.id;
+    if (c.layout && !layoutById(to, c.layout)) { const L = layoutById(from, c.layout); const same = L && layoutsOf(to).find((l) => l.name === L.name); if (same) c.layout = same.id; else delete c.layout; }
+    saveCard(c);
+    S.tplId = to.id; S.settings.lastTpl = to.id; saveSettings(); S.layout = null; S.view = null; hReset();
+    renderAll();
+    toast(`Moved ${cardLabel(c, to)} to ${to.name}${gone.length ? `. Not shown there: ${gone.join(', ')}` : ''}`, () => {
+      c.templateId = from.id; saveCard(c); S.tplId = from.id; S.view = null; hReset(); renderAll();
+    });
+  };
   const cl = $('#cLayout');
   if (cl) cl.onchange = () => { if (cl.value) c.layout = cl.value; else delete c.layout; saveCard(c); requestRender(); thumbsDirty(); renderCardForm(); };
   for (const r of fr) {
@@ -1960,6 +1990,7 @@ function renderAll() {
   renderAll();
   setSave(Store.error ? '' : Store.mode === 'db' ? 'Saved' : 'Saved in this browser');
   if (Store.error) toast(Store.error);
+  if (Store.mode !== 'db') loadSiteLibrary();
   window.__cf = { S, Store, renderAll, tpl, card, setMode, select, setTool, undo, redo, commit, newCard, region, H };
 })();
 }
