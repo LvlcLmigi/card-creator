@@ -68,7 +68,7 @@ function syncView() {
   L.regions = regs;
 }
 const LAYOUT_WORDS = { x: 'position', y: 'position', w: 'size', h: 'size', shape: 'shape', radius: 'corners', fill: 'fill', fillA: 'fill', stroke: 'border', strokeW: 'border', hidden: 'hidden', hideEmpty: 'hide-when-blank',
-  'text.content': 'text', 'text.sample': 'sample', 'text.def': 'default', 'text.font': 'font', 'text.size': 'text size', 'text.color': 'text colour', 'text.bold': 'bold', 'text.italic': 'italic', 'text.align': 'alignment', 'text.valign': 'alignment', 'text.lh': 'line spacing', 'text.pad': 'padding', 'text.fit': 'shrink to fit', 'text.min': 'shrink to fit', 'text.paraGap': 'spacing', 'image.ref': 'picture', 'image.fit': 'picture fit' };
+  'text.content': 'text', 'text.sample': 'sample', 'text.def': 'default', 'text.font': 'font', 'text.size': 'text size', 'text.color': 'text colour', 'text.bold': 'bold', 'text.italic': 'italic', 'text.align': 'alignment', 'text.valign': 'alignment', 'text.lh': 'line spacing', 'text.pad': 'padding', 'text.fit': 'shrink to fit', 'text.min': 'shrink to fit', 'text.paraGap': 'spacing', 'image.ref': 'picture', 'image.fit': 'picture fit', fade: 'fade', blur: 'frosted glass' };
 const diffWords = (d) => [...new Set(Object.entries(d).flatMap(([k, v]) => ((k === 'text' || k === 'image') ? Object.keys(v).map((kk) => LAYOUT_WORDS[k + '.' + kk] || kk) : [LAYOUT_WORDS[k] || k])))];
 const region = () => { const t = tpl(); return t && t.regions.find((r) => r.id === S.sel); };
 const cardsOf = (t) => S.cards.filter((c) => c.templateId === (t && t.id));
@@ -1008,7 +1008,7 @@ new ResizeObserver(() => { if (S.zoom === 'fit') requestRender(); }).observe(sta
 
 /* ======================================================= right pane (design) */
 const getPath = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
-function setPath(o, p, v) { const ks = p.split('.'); const last = ks.pop(); const tgt = ks.reduce((a, k) => a[k], o); tgt[last] = v; }
+function setPath(o, p, v) { const ks = p.split('.'); const last = ks.pop(); const tgt = ks.reduce((a, k) => (a[k] = a[k] && typeof a[k] === 'object' ? a[k] : {}), o); tgt[last] = v; }
 
 function fontOptions(sel) {
   const custom = Array.from(CF.customFonts);
@@ -1019,6 +1019,13 @@ function fontOptions(sel) {
     `<optgroup label="Web fonts">${CF.FONTS.map((f) => opt(f[0])).join('')}</optgroup>` +
     `<optgroup label="System">${CF.SYSTEM_FONTS.map(opt).join('')}</optgroup>`;
 }
+const pct = (v) => Math.round(+v * 100) + '%';
+const rangeHTML = (path, val, min, max, step, show) => `<div class="rng"><input type="range" data-f="${path}" min="${min}" max="${max}" step="${step}" value="${val}"><span class="rv" data-show="${path}">${show(val)}</span></div>`;
+const FADE_OPTS = [['none', 'linear-gradient(currentColor,currentColor)', 'Solid'], ['down', 'linear-gradient(to bottom,currentColor,transparent)', 'Fades downward'], ['up', 'linear-gradient(to top,currentColor,transparent)', 'Fades upward'],
+  ['right', 'linear-gradient(to right,currentColor,transparent)', 'Fades to the right'], ['left', 'linear-gradient(to left,currentColor,transparent)', 'Fades to the left'],
+  ['vband', 'linear-gradient(to bottom,transparent,currentColor 35%,currentColor 65%,transparent)', 'Solid band, fades at top and bottom'], ['hband', 'linear-gradient(to right,transparent,currentColor 35%,currentColor 65%,transparent)', 'Solid band, fades at left and right'],
+  ['radial', 'radial-gradient(closest-side,currentColor,transparent)', 'Solid centre, fades outward']].map(([v, g, tip]) => [v, `<span class="fadeic" style="background:${g}"></span>`, tip]);
+const FADE_HELP = { down: 'Solid at the top', up: 'Solid at the bottom', right: 'Solid on the left', left: 'Solid on the right', vband: 'Solid in the middle', hband: 'Solid in the middle', radial: 'Solid in the centre' };
 const segHTML = (path, opts, cur) => `<div class="seg wide" data-seg="${path}">${opts.map(([v, l, tip]) =>
   `<button type="button" data-v="${v}" class="${String(cur) === String(v) ? 'on' : ''}"${tip ? ` title="${tip}"` : ''}>${l}</button>`).join('')}</div>`;
 const numHTML = (path, val, unit, step = 0.5, min = '', extra = '') => `<div class="unit"><input type="number" data-f="${path}"${unit === 'len' ? ' data-u="len"' : ''} value="${unit === 'len' ? toU(val) : val}" step="${unit === 'len' ? (U() === 'in' ? 0.01 : step) : step}"${min !== '' ? ` min="${min}"` : ''}${extra}><span>${unit === 'len' ? U() : unit}</span></div>`;
@@ -1147,8 +1154,16 @@ function renderRight() {
     <div class="fld"><label class="f">Shape</label>${segHTML('shape', [['rect', 'Square'], ['round', 'Rounded'], ['ellipse', 'Oval']], r.shape)}</div>
     ${r.shape === 'round' ? `<div class="fld"><label class="f">Corner radius</label>${numHTML('radius', r.radius, 'len', 0.5, 0)}</div>` : ''}
     <div class="fld"><label class="f">Fill</label>${colorHTML('fill', r.fill, true)}</div>
-    ${r.fill ? `<div class="fld"><label class="f">Fill opacity</label><input type="range" data-f="fillA" min="0" max="1" step="0.05" value="${r.fillA ?? 1}"></div>` : ''}
+    ${r.fill ? `<div class="fld"><label class="f">Fill opacity</label>${rangeHTML('fillA', r.fillA ?? 1, 0, 1, 0.05, pct)}</div>` : ''}
     <div class="grid2 fld"><div><label class="f">Border</label>${colorHTML('stroke', r.stroke, true)}</div><div><label class="f">Border width</label>${numHTML('strokeW', r.strokeW, 'len', 0.1, 0)}</div></div>
+  </div>
+  <div class="sec"><h3>See-through</h3>
+    <div class="fld"><label class="f">Fade</label>${segHTML('fade.type', FADE_OPTS, (r.fade && r.fade.type) || 'none')}</div>
+    ${r.fade && r.fade.type && r.fade.type !== 'none' ? `
+    <div class="fld"><label class="f">${FADE_HELP[r.fade.type]}, down to</label>${rangeHTML('fade.to', r.fade.to ?? 0, 0, 1, 0.05, pct)}</div>
+    <div class="grid2 fld"><div><label class="f">Fade starts</label>${rangeHTML('fade.start', r.fade.start ?? 0, 0, 1, 0.05, pct)}</div><div><label class="f">Fade ends</label>${rangeHTML('fade.end', r.fade.end ?? 1, 0, 1, 0.05, pct)}</div></div>` : ''}
+    <div class="fld"><label class="f">Frosted glass <span class="muted">— blurs the art behind the box</span></label>${rangeHTML('blur', r.blur || 0, 0, 3, 0.1, (v) => (+v ? toU(+v) + ' ' + U() : 'Off'))}</div>
+    <p class="hint">${r.kind === 'text' ? 'Text stays solid; the fill and border fade.' : r.kind === 'image' ? 'The picture, fill and border fade together.' : 'The fill and border fade together.'}${!r.fill && !(r.stroke && +r.strokeW > 0) && r.kind !== 'image' && !+r.blur ? ' Give the box a fill colour to see it.' : ''}</p>
   </div>
   <div class="sec"><h3>Position</h3>
     <div class="grid2 fld" id="posFields"><div><label class="f">X</label>${numHTML('x', r.x, 'len')}</div><div><label class="f">Y</label>${numHTML('y', r.y, 'len')}</div>
@@ -1227,6 +1242,10 @@ function bindInspector(root, obj) {
     };
     el.addEventListener('input', () => apply(false));
     el.addEventListener('change', () => apply(true));
+    if (el.type === 'range') {
+      const out = root.querySelector(`[data-show="${path}"]`);
+      if (out) el.addEventListener('input', () => { const v = +el.value; out.textContent = path === 'blur' ? (v ? toU(v) + ' ' + U() : 'Off') : pct(v); });
+    }
   });
   $$('[data-seg]', root).forEach((seg) => $$('button', seg).forEach((b) => b.onclick = () => {
     setPath(obj, seg.dataset.seg, b.dataset.v);

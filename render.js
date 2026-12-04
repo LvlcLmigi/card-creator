@@ -699,45 +699,157 @@
       const empty = r.kind !== 'shape' && CF.isEmpty(val);
       if (r.hideEmpty && empty && !(opts.design && r.source === 'field')) continue;
       const x = r.x * s, y = r.y * s, w = r.w * s, h = r.h * s;
+      const im = r.kind === 'image' && val ? CF.getImage(val) : null;
+      const fx = boxEffects(r);
+      if (fx) {
+        // fill, border, frosted backdrop (and an image box's picture) on one layer, faded together
+        drawBoxLayer(ctx, r, x, y, w, h, s, fx, im ? (g) => drawPicture(g, r, im, x, y, w, h) : null);
+        ctx.save();
+        shapePath(ctx, r, x, y, w, h, s);
+        ctx.clip();
+        if (r.kind === 'image' && !im && (opts.design || opts.placeholders)) drawPlaceholder(ctx, x, y, w, h, r.label || 'Image', s);
+        if (r.kind === 'text' && val) info[r.id] = drawBoxText(ctx, r, val, x, y, w, h, s);
+        ctx.restore();
+        continue;
+      }
       ctx.save();
       shapePath(ctx, r, x, y, w, h, s);
       if (r.fill) { ctx.fillStyle = hexA(r.fill, r.fillA == null ? 1 : +r.fillA); ctx.fill(); }
       ctx.save();
       ctx.clip();
       if (r.kind === 'image') {
-        const im = val ? CF.getImage(val) : null;
-        if (im) {
-          const fit = (r.image && r.image.fit) || 'cover';
-          let dw = w, dh = h;
-          if (fit !== 'stretch') {
-            const sc = fit === 'cover' ? Math.max(w / im.width, h / im.height) : Math.min(w / im.width, h / im.height);
-            dw = im.width * sc; dh = im.height * sc;
-          }
-          drawImageHQ(ctx, im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
-        } else if (opts.design || opts.placeholders) {
-          drawPlaceholder(ctx, x, y, w, h, r.label || 'Image', s);
-        }
+        if (im) drawPicture(ctx, r, im, x, y, w, h);
+        else if (opts.design || opts.placeholders) drawPlaceholder(ctx, x, y, w, h, r.label || 'Image', s);
       } else if (r.kind === 'text' && val) {
-        const t = r.text;
-        const pad = (+t.pad || 0) * s;
-        const res = CF.drawText(ctx, val, { x: x + pad, y: y + pad, w: Math.max(1, w - 2 * pad), h: Math.max(1, h - 2 * pad) }, t, s);
-        info[r.id] = res;
+        info[r.id] = drawBoxText(ctx, r, val, x, y, w, h, s);
       }
       ctx.restore();
-      if (r.stroke && +r.strokeW > 0) {
-        ctx.lineWidth = +r.strokeW * s;
-        ctx.strokeStyle = r.stroke;
-        // keep the line inside the box, the way print layouts expect
-        const inset = (+r.strokeW * s) / 2;
-        const rr = Object.assign({}, r, { radius: Math.max(0, (+r.radius || 0) - +r.strokeW / 2) });
-        shapePath(ctx, rr, x + inset, y + inset, Math.max(0.1, w - 2 * inset), Math.max(0.1, h - 2 * inset), s);
-        ctx.stroke();
-      }
+      strokeBox(ctx, r, x, y, w, h, s);
       ctx.restore();
     }
     ctx.restore();
     return info;
   };
+
+  function drawPicture(g, r, im, x, y, w, h) {
+    const fit = (r.image && r.image.fit) || 'cover';
+    let dw = w, dh = h;
+    if (fit !== 'stretch') {
+      const sc = fit === 'cover' ? Math.max(w / im.width, h / im.height) : Math.min(w / im.width, h / im.height);
+      dw = im.width * sc; dh = im.height * sc;
+    }
+    drawImageHQ(g, im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  }
+  function drawBoxText(ctx, r, val, x, y, w, h, s) {
+    const t = r.text, pad = (+t.pad || 0) * s;
+    return CF.drawText(ctx, val, { x: x + pad, y: y + pad, w: Math.max(1, w - 2 * pad), h: Math.max(1, h - 2 * pad) }, t, s);
+  }
+  function strokeBox(g, r, x, y, w, h, s) {
+    if (!r.stroke || !(+r.strokeW > 0)) return;
+    g.lineWidth = +r.strokeW * s;
+    g.strokeStyle = r.stroke;
+    // keep the line inside the box, the way print layouts expect
+    const inset = (+r.strokeW * s) / 2;
+    const rr = Object.assign({}, r, { radius: Math.max(0, (+r.radius || 0) - +r.strokeW / 2) });
+    shapePath(g, rr, x + inset, y + inset, Math.max(0.1, w - 2 * inset), Math.max(0.1, h - 2 * inset), s);
+    g.stroke();
+  }
+
+  /* -------------------------------------------- fades and frosted glass */
+  // r.fade = { type, to, start, end }: type is none | down | up | right | left | vband | hband | radial.
+  // The box is fully opaque until `start` (0-1 along the fade), then eases to opacity `to` by `end`.
+  // r.blur: frosted glass, in mm, blurring whatever is already drawn behind the box.
+  CF.FADES = ['none', 'down', 'up', 'right', 'left', 'vband', 'hband', 'radial'];
+  function boxEffects(r) {
+    const f = r.fade && r.fade.type && r.fade.type !== 'none' ? r.fade : null;
+    const blur = Math.max(0, +r.blur || 0);
+    if (!f && !blur) return null;
+    return { fade: f, blur };
+  }
+  CF.fadeAlpha = function (f, u) {
+    const to = Math.min(1, Math.max(0, f.to == null ? 0 : +f.to));
+    const a = f.start == null ? 0 : +f.start, b = f.end == null ? 1 : +f.end;
+    if (u <= a) return 1;
+    if (u >= b || b <= a) return to;
+    const t = (u - a) / (b - a), e = t * t * (3 - 2 * t);
+    return 1 + (to - 1) * e;
+  };
+  function paintMask(g, f, x, y, w, h) {
+    const N = 32, stops = (grad, at) => { for (let i = 0; i <= N; i++) grad.addColorStop(i / N, `rgba(0,0,0,${CF.fadeAlpha(f, at(i / N)).toFixed(4)})`); };
+    if (f.type === 'radial') {
+      g.save();
+      g.translate(x + w / 2, y + h / 2);
+      g.scale(w / 2, h / 2);
+      const grad = g.createRadialGradient(0, 0, 0, 0, 0, Math.SQRT2);
+      stops(grad, (p) => p);
+      g.fillStyle = grad;
+      g.fillRect(-1.01, -1.01, 2.02, 2.02);
+      g.restore();
+      return;
+    }
+    const v = f.type === 'down' || f.type === 'up' || f.type === 'vband';
+    const grad = v ? g.createLinearGradient(0, y, 0, y + h) : g.createLinearGradient(x, 0, x + w, 0);
+    const at = f.type === 'up' || f.type === 'left' ? (p) => 1 - p : f.type === 'vband' || f.type === 'hband' ? (p) => Math.abs(2 * p - 1) : (p) => p;
+    stops(grad, at);
+    g.fillStyle = grad;
+    g.fillRect(x - 1, y - 1, w + 2, h + 2);
+  }
+  let filterOK = null;
+  function canvasFilterWorks() {
+    if (filterOK !== null) return filterOK;
+    try {
+      const a = document.createElement('canvas'); a.width = a.height = 9;
+      const ac = a.getContext('2d'); ac.fillStyle = '#000'; ac.fillRect(4, 4, 1, 1);
+      const b = document.createElement('canvas'); b.width = b.height = 9;
+      const bc = b.getContext('2d'); bc.filter = 'blur(2px)'; bc.drawImage(a, 0, 0);
+      filterOK = bc.getImageData(1, 4, 1, 1).data[3] > 0;
+    } catch (_) { filterOK = false; }
+    return filterOK;
+  }
+  function blurCopy(g, src, sx, sy, W, H, rad) {
+    const m = Math.ceil(rad * 2);
+    if (canvasFilterWorks()) {
+      g.filter = `blur(${rad}px)`;
+      g.drawImage(src, sx - m, sy - m, W + 2 * m, H + 2 * m, -m, -m, W + 2 * m, H + 2 * m);
+      g.filter = 'none';
+      return;
+    }
+    // browsers without canvas filters: shrink, then enlarge smoothly
+    const k = Math.max(1, rad / 1.5), tw = Math.max(1, Math.round((W + 2 * m) / k)), th = Math.max(1, Math.round((H + 2 * m) / k));
+    const t = document.createElement('canvas'); t.width = tw; t.height = th;
+    const tc = t.getContext('2d'); tc.imageSmoothingEnabled = true; tc.imageSmoothingQuality = 'high';
+    tc.drawImage(src, sx - m, sy - m, W + 2 * m, H + 2 * m, 0, 0, tw, th);
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    g.drawImage(t, 0, 0, tw, th, -m, -m, W + 2 * m, H + 2 * m);
+  }
+  function drawBoxLayer(ctx, r, x, y, w, h, s, fx, paintContent) {
+    const hasFill = !!r.fill, hasStroke = !!(r.stroke && +r.strokeW > 0);
+    if (!hasFill && !hasStroke && !fx.blur && !paintContent) return;
+    const m = ctx.getTransform ? ctx.getTransform() : { a: 1, d: 1, e: 0, f: 0 };
+    const dx0 = Math.floor(m.a * x + m.e), dy0 = Math.floor(m.d * y + m.f);
+    const W = Math.max(1, Math.ceil(m.a * (x + w) + m.e) - dx0), H = Math.max(1, Math.ceil(m.d * (y + h) + m.f) - dy0);
+    const oc = document.createElement('canvas'); oc.width = W; oc.height = H;
+    const g = oc.getContext('2d');
+    const user = () => g.setTransform(m.a, 0, 0, m.d, m.e - dx0, m.f - dy0);
+    if (fx.blur) {
+      user(); g.save(); shapePath(g, r, x, y, w, h, s); g.clip();
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      blurCopy(g, ctx.canvas, dx0, dy0, W, H, fx.blur * s * m.a);
+      g.restore();
+    }
+    user();
+    g.save();
+    shapePath(g, r, x, y, w, h, s);
+    if (hasFill) { g.fillStyle = hexA(r.fill, r.fillA == null ? 1 : +r.fillA); g.fill(); }
+    if (paintContent) { g.clip(); paintContent(g); }
+    g.restore();
+    strokeBox(g, r, x, y, w, h, s);
+    if (fx.fade) { g.globalCompositeOperation = 'destination-in'; paintMask(g, fx.fade, x, y, w, h); g.globalCompositeOperation = 'source-over'; }
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(oc, dx0, dy0);
+    ctx.restore();
+  }
 
   function drawPlaceholder(ctx, x, y, w, h, label, s) {
     ctx.save();

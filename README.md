@@ -13,6 +13,13 @@ In Design, add one under **Layouts**, then change colours, fonts, positions, fix
 pictures, or hide boxes; only cards using that layout change. Each card picks its layout in
 Cards mode, or from a `Layout` column when importing rows.
 
+## See-through boxes
+
+Any box can fade: top to bottom, bottom to top, left to right, right to left, a solid band
+with fading edges, or a solid centre fading outward. Set how faint the far end gets and
+where the fade starts and stops. **Frosted glass** blurs the art behind the box. Text always
+stays solid; an image box's picture fades with it.
+
 ## Where things are saved
 
 Everything you make is saved in your own browser (IndexedDB), pictures included.
