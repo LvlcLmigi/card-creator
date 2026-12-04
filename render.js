@@ -647,6 +647,24 @@
   }
 
   /* ------------------------------------------------------------ the card */
+  // Layouts: one template, several looks. A layout stores only what differs from the base
+  // template: per box (position, shape, colours, text style, fixed text or image, hidden) and the
+  // card background. Fields, keys and the set of boxes always come from the base.
+  CF.applyLayout = function (t, layoutId) {
+    const L = layoutId && t && (t.layouts || []).find((l) => l.id === layoutId);
+    if (!L) return t;
+    const out = JSON.parse(JSON.stringify(t));
+    if (L.tpl) Object.assign(out, L.tpl);
+    for (const r of out.regions) {
+      const o = L.regions && L.regions[r.id];
+      if (!o) continue;
+      for (const [k, v] of Object.entries(o)) {
+        if ((k === 'text' || k === 'image') && v && typeof v === 'object') r[k] = Object.assign({}, r[k], v);
+        else r[k] = v;
+      }
+    }
+    return out;
+  };
   CF.isEmpty = (v) => v === undefined || v === null || (typeof v === 'string' && !v.trim()) ||
     (typeof v === 'object' && !v.asset && !v.data && !v.local && !v.url);
 

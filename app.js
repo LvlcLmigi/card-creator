@@ -17,8 +17,59 @@ const S = {
   templates: [], cards: [], symbols: [], settings: { fonts: [], unit: 'mm', lastTpl: null },
   tplId: null, mode: 'design', sel: null, tool: 'select', zoom: 'fit', cardId: null,
   previewCard: '', showGrid: false, snap: true, info: {},
+  layout: null, view: null, // the layout being edited in Design, and its merged copy
 };
-const tpl = () => S.templates.find((t) => t.id === S.tplId) || null;
+const baseTpl = () => S.templates.find((t) => t.id === S.tplId) || null;
+// In Design with a layout picked, the editor works on a merged copy ("view") of the template;
+// syncView() writes back only what differs from Base. Everywhere else it is the template itself.
+const tpl = () => {
+  const b = baseTpl(); if (!b) return null;
+  if (S.mode !== 'design' || !S.layout) return b;
+  if (!(b.layouts || []).some((l) => l.id === S.layout)) { S.layout = null; S.view = null; return b; }
+  if (!S.view || S.view.__base !== b || S.view.__layout !== S.layout) {
+    const v = CF.applyLayout(b, S.layout);
+    Object.defineProperty(v, '__base', { value: b });
+    Object.defineProperty(v, '__layout', { value: S.layout });
+    S.view = v;
+  }
+  return S.view;
+};
+const real = (t) => (t && t.__base) || t;
+const layoutsOf = (t) => (real(t) && real(t).layouts) || [];
+const layoutById = (t, id) => layoutsOf(t).find((l) => l.id === id) || null;
+const curLayout = () => (S.layout ? layoutById(tpl(), S.layout) : null);
+// The template as a given card looks: its layout applied.
+const tplFor = (c, t) => { syncView(); return CF.applyLayout(real(t || tpl()), c && c.layout); };
+const BASE_ONLY = ['id', 'kind', 'label', 'key', 'keyAuto', 'source'];
+function layoutDiff(b, v) {
+  const o = {};
+  for (const k of Object.keys(v)) {
+    if (BASE_ONLY.includes(k)) continue;
+    if ((k === 'text' || k === 'image') && v[k] && typeof v[k] === 'object') {
+      const d = {};
+      for (const kk of Object.keys(v[k])) if (JSON.stringify(v[k][kk]) !== JSON.stringify((b[k] || {})[kk])) d[kk] = clone(v[k][kk]);
+      if (Object.keys(d).length) o[k] = d;
+    } else if (JSON.stringify(v[k]) !== JSON.stringify(b[k])) o[k] = clone(v[k]);
+  }
+  return o;
+}
+function syncView() {
+  const v = S.view; if (!v) return;
+  const b = v.__base, L = (b.layouts || []).find((l) => l.id === v.__layout);
+  if (!L || !S.templates.includes(b)) return;
+  for (const k of ['name', 'w', 'h', 'radius', 'grid']) b[k] = v[k];
+  L.tpl = v.bg !== b.bg ? { bg: v.bg } : {};
+  const regs = {};
+  for (const r of v.regions) {
+    const br = b.regions.find((x) => x.id === r.id); if (!br) continue;
+    for (const k of BASE_ONLY) if (k !== 'id' && k in r) br[k] = r[k];
+    const d = layoutDiff(br, r); if (Object.keys(d).length) regs[r.id] = d;
+  }
+  L.regions = regs;
+}
+const LAYOUT_WORDS = { x: 'position', y: 'position', w: 'size', h: 'size', shape: 'shape', radius: 'corners', fill: 'fill', fillA: 'fill', stroke: 'border', strokeW: 'border', hidden: 'hidden', hideEmpty: 'hide-when-blank',
+  'text.content': 'text', 'text.sample': 'sample', 'text.def': 'default', 'text.font': 'font', 'text.size': 'text size', 'text.color': 'text colour', 'text.bold': 'bold', 'text.italic': 'italic', 'text.align': 'alignment', 'text.valign': 'alignment', 'text.lh': 'line spacing', 'text.pad': 'padding', 'text.fit': 'shrink to fit', 'text.min': 'shrink to fit', 'text.paraGap': 'spacing', 'image.ref': 'picture', 'image.fit': 'picture fit' };
+const diffWords = (d) => [...new Set(Object.entries(d).flatMap(([k, v]) => ((k === 'text' || k === 'image') ? Object.keys(v).map((kk) => LAYOUT_WORDS[k + '.' + kk] || kk) : [LAYOUT_WORDS[k] || k])))];
 const region = () => { const t = tpl(); return t && t.regions.find((r) => r.id === S.sel); };
 const cardsOf = (t) => S.cards.filter((c) => c.templateId === (t && t.id));
 const card = () => S.cards.find((c) => c.id === S.cardId) || null;
@@ -172,7 +223,7 @@ const Store = {
 };
 const savedText = () => (Store.mode === 'db' ? 'Saved' : 'Saved in this browser');
 function setSave(text, err) { const el = $('#saveState'); el.textContent = text; el.classList.toggle('err', !!err); }
-const saveTpl = (t = tpl()) => { if (t) { t.updated = Date.now(); Store.put('templates', t); } };
+const saveTpl = (t = tpl()) => { if (!t) return; if (t.__base) { syncView(); t = t.__base; } t.updated = Date.now(); Store.put('templates', t); };
 const saveCard = (c) => { c.updated = Date.now(); Store.put('cards', c); };
 const saveSettings = () => Store.put('settings', Object.assign(S.settings, { id: 'main' }));
 
@@ -390,7 +441,7 @@ function ppm() {
   return clamp(Math.min((st.clientWidth - 112) / t.w, (st.clientHeight - 112) / t.h), 1.2, 30);
 }
 function renderStage() {
-  const t = tpl();
+  const t = S.mode === 'cards' ? tplFor(card()) : tpl();
   const cv = $('#cv');
   if (!t) return;
   const z = ppm();
@@ -408,6 +459,7 @@ function renderStage() {
   S.info = CF.renderCard(ctx, t, { pxPerMM: z * dpr, values, design, placeholders: true });
   if (S.mode === 'design' && S.showGrid) drawGrid(ctx, t, z * dpr);
   renderOverlay();
+  refreshLayNote();
   if (S.mode === 'cards') updateOverflowNotes();
   const zl = $('#zoomLabel'); if (zl) zl.textContent = Math.round(z / (96 / 25.4) * 100) + '%';
 }
@@ -426,7 +478,7 @@ function drawGrid(ctx, t, s) {
   ctx.restore();
 }
 function renderOverlay() {
-  const t = tpl(), ov = $('#overlay');
+  const t = S.mode === 'cards' ? tplFor(card()) : tpl(), ov = $('#overlay');
   const z = ppm();
   ov.className = S.mode + (S.mode === 'design' && S.tool !== 'select' ? ' drawing' : '');
   const keep = $$('.guide,.drawbox,.dims', ov).map((n) => n.outerHTML).join('');
@@ -449,6 +501,12 @@ function renderOverlay() {
   let hint = $('#stageHint');
   const msg = S.mode === 'design' && S.tool !== 'select' ? 'Drag on the card to draw a box. Esc to cancel.'
     : S.mode === 'design' && !t.regions.length ? 'Pick Text, Image or Shape on the left, then drag on the card.' : '';
+  let badge = $('#layoutBadge'); const L = S.mode === 'design' ? curLayout() : null;
+  if (L) {
+    if (!badge) { badge = document.createElement('div'); badge.id = 'layoutBadge'; $('#stageWrap').appendChild(badge); }
+    badge.innerHTML = `Editing layout <b>${esc(L.name)}</b> <span class="muted">· changes only affect cards that use it</span> <button type="button" class="btn small ghost" id="toBase">Back to Base</button>`;
+    $('#toBase', badge).onclick = () => setLayout(null);
+  } else if (badge) badge.remove();
   if (msg) {
     if (!hint) { hint = document.createElement('div'); hint.id = 'stageHint'; $('#stageWrap').appendChild(hint); }
     hint.textContent = msg;
@@ -458,12 +516,14 @@ function renderOverlay() {
 /* ======================================================= history */
 const H = { stack: [], idx: -1, tid: null };
 const snap = (t) => JSON.stringify({ ...t, updated: 0 });
-function hReset() { const t = tpl(); H.stack = t ? [snap(t)] : []; H.idx = H.stack.length - 1; H.tid = t && t.id; undoButtons(); }
+function hReset() { syncView(); const t = real(tpl()); H.stack = t ? [snap(t)] : []; H.idx = H.stack.length - 1; H.tid = t && t.id; undoButtons(); }
 let commitTimer = 0;
 function commit(now = true) {
   clearTimeout(commitTimer);
   if (!now) { commitTimer = setTimeout(() => commit(true), 600); return; }
-  const t = tpl(); if (!t) return;
+  if (!tpl()) return;
+  syncView();
+  const t = real(tpl());
   const s = snap(t);
   if (H.tid !== t.id) hReset();
   if (s !== H.stack[H.idx]) {
@@ -478,7 +538,8 @@ function restore(s) {
   const t = JSON.parse(s);
   const i = S.templates.findIndex((x) => x.id === t.id);
   if (i < 0) return;
-  S.templates[i] = t;
+  S.templates[i] = t; S.view = null;
+  if (S.layout && !(t.layouts || []).some((l) => l.id === S.layout)) S.layout = null;
   if (!t.regions.some((r) => r.id === S.sel)) S.sel = null;
   saveTpl(t);
   renderAll();
@@ -525,7 +586,7 @@ $('#tplBtn').onclick = (e) => {
 };
 function openTemplate(id) {
   commit(true);
-  S.tplId = id; S.sel = null; S.previewCard = ''; S.tool = 'select';
+  S.tplId = id; S.sel = null; S.previewCard = ''; S.tool = 'select'; S.layout = null; S.view = null;
   const cs = cardsOf(tpl()); S.cardId = cs[0] ? cs[0].id : null;
   S.settings.lastTpl = id; saveSettings();
   S.zoom = 'fit';
@@ -533,7 +594,10 @@ function openTemplate(id) {
   renderAll();
 }
 function duplicateTemplate() {
-  const t = clone(tpl()); t.id = uid(); t.name += ' copy'; t.regions.forEach((r) => (r.id = uid()));
+  syncView();
+  const t = clone(real(tpl())); t.id = uid(); t.name += ' copy';
+  const ids = {}; t.regions.forEach((r) => { const n = uid(); ids[r.id] = n; r.id = n; });
+  for (const L of t.layouts || []) { const o = {}; for (const [k, v] of Object.entries(L.regions || {})) if (ids[k]) o[ids[k]] = v; L.regions = o; }
   S.templates.push(t); saveTpl(t); openTemplate(t.id); toast('Duplicated the template');
 }
 function deleteTemplate() {
@@ -587,16 +651,28 @@ function renderLeft() {
   if (!t) { L.innerHTML = ''; return; }
   if (S.mode === 'design') {
     const tools = [['select', 'Select', 'V'], ['text', 'Text', 'T'], ['image', 'Image', 'I'], ['shape', 'Shape', 'R']];
-    L.innerHTML = `<div class="sec"><h3>Draw</h3><div class="tools">${tools.map(([k, n, key]) =>
-      `<button class="tool${S.tool === k ? ' on' : ''}" data-tool="${k}" title="${n} (${key})">${ICON[k]}${n}<kbd>${key}</kbd></button>`).join('')}</div></div>
+    const lays = layoutsOf(t), base = real(t);
+    const layRow = (id, name) => `<li class="layer lay${(S.layout || '') === id ? ' on' : ''}" data-l="${id}"><canvas width="44" height="${Math.round(44 * t.h / t.w)}" style="width:22px;height:${Math.round(22 * t.h / t.w)}px"></canvas>
+        <span class="nm">${esc(name)}<br><span class="sub">${cardsOf(base).filter((c) => (layoutById(base, c.layout) ? c.layout : '') === id).length} cards</span></span></li>`;
+    L.innerHTML = `<div class="sec"><h3>Draw</h3><div class="tools${S.layout ? ' locked' : ''}">${tools.map(([k, n, key]) =>
+      `<button class="tool${S.tool === k ? ' on' : ''}" data-tool="${k}" title="${S.layout && k !== 'select' ? 'Switch to Base to add boxes' : `${n} (${key})`}">${ICON[k]}${n}<kbd>${key}</kbd></button>`).join('')}</div></div>
+      <div class="sec"><h3>Layouts <span class="grow"></span><button class="btn small ghost" id="newLayout" title="A new look for this template, starting from the one selected">+ New</button></h3>
+      ${lays.length ? `<ul class="layers" id="layList">${layRow('', 'Base')}${lays.map((l) => layRow(l.id, l.name)).join('')}</ul>`
+        : '<p class="hint">Want some cards to look different, like a coloured type line? Add a layout, then pick it per card.</p>'}</div>
       <div class="sec" style="flex:1"><h3>Layers <span class="grow"></span><span class="muted">front to back</span></h3>
       ${t.regions.length ? `<ul class="layers" id="layers">${t.regions.slice().reverse().map((r) => `
-        <li class="layer${r.id === S.sel ? ' on' : ''}${r.hidden ? ' off' : ''}" data-id="${r.id}" draggable="true">
+        <li class="layer${r.id === S.sel ? ' on' : ''}${r.hidden ? ' off' : ''}" data-id="${r.id}" draggable="${S.layout ? 'false' : 'true'}">
           <span class="k">${KIND_TAG[r.kind]}</span>
           <span class="nm">${esc(r.label)}<br><span class="sub">${r.kind === 'shape' ? 'shape' : r.source === 'field' ? 'per card · ' + esc(r.key) : 'same on every card'}</span></span>
           <button class="eye" data-eye="${r.id}" title="${r.hidden ? 'Show' : 'Hide'}" aria-label="${r.hidden ? 'Show' : 'Hide'} ${esc(r.label)}">${r.hidden ? ICON.eyeOff : ICON.eye}</button>
         </li>`).join('')}</ul>` : '<p class="hint">Boxes you draw appear here. Drag them to change which is in front.</p>'}</div>`;
     $$('[data-tool]', L).forEach((b) => b.onclick = () => setTool(b.dataset.tool));
+    $('#newLayout', L).onclick = newLayout;
+    $$('#layList .lay', L).forEach((li) => {
+      li.onclick = () => setLayout(li.dataset.l || null);
+      const cv = $('canvas', li); const look = CF.applyLayout(base, li.dataset.l || null);
+      CF.renderCard(cv.getContext('2d'), look, { pxPerMM: cv.width / t.w, design: true });
+    });
     const list = $('#layers', L);
     if (list) {
       $$('.layer', list).forEach((li) => {
@@ -606,6 +682,7 @@ function renderLeft() {
         li.ondragleave = () => li.classList.remove('drop');
         li.ondrop = (e) => {
           e.preventDefault(); li.classList.remove('drop');
+          if (S.layout) { baseOnly('change which box is in front'); return; }
           const from = e.dataTransfer.getData('text/plain'); if (!from || from === li.dataset.id) return;
           const rs = t.regions; const a = rs.findIndex((r) => r.id === from); const moved = rs.splice(a, 1)[0];
           const b = rs.findIndex((r) => r.id === li.dataset.id);
@@ -644,7 +721,7 @@ function fillCardList(q) {
   });
   thumbsDirty();
 }
-const rowText = (c, t) => `${esc(cardLabel(c, t))}<br><span class="meta">${fieldRegions(t).filter((r) => !CF.isEmpty(c.values[r.key])).length} of ${fieldRegions(t).length} fields</span>`;
+const rowText = (c, t) => `${esc(cardLabel(c, t))}<br><span class="meta">${layoutById(t, c.layout) ? esc(layoutById(t, c.layout).name) + ' · ' : ''}${fieldRegions(t).filter((r) => !CF.isEmpty(c.values[r.key])).length} of ${fieldRegions(t).length} fields</span>`;
 let thumbTimer = 0;
 function thumbsDirty() {
   clearTimeout(thumbTimer);
@@ -655,13 +732,69 @@ function thumbsDirty() {
       if (!c || !cv) return;
       const nm = $('.nm', li), txt = rowText(c, t); if (nm && nm.innerHTML !== txt) nm.innerHTML = txt;
       const ctx = cv.getContext('2d'); ctx.clearRect(0, 0, cv.width, cv.height);
-      CF.renderCard(ctx, t, { pxPerMM: cv.width / t.w, values: c.values, design: false });
+      CF.renderCard(ctx, tplFor(c, t), { pxPerMM: cv.width / t.w, values: c.values, design: false });
     });
   }, 250);
 }
 
+/* ======================================================= layouts */
+function setLayout(id) {
+  commit(true);
+  S.layout = id || null; S.view = null; S.tool = 'select';
+  if (S.mode !== 'design') S.mode = 'design';
+  renderAll();
+}
+function newLayout() {
+  commit(true);
+  const b = real(tpl()), from = curLayout();
+  b.layouts = b.layouts || [];
+  let n = b.layouts.length + 1; while (b.layouts.some((l) => l.name === 'Layout ' + n)) n++;
+  const L = { id: uid(), name: from ? from.name + ' copy' : 'Layout ' + n, tpl: clone((from && from.tpl) || {}), regions: clone((from && from.regions) || {}) };
+  b.layouts.push(L);
+  saveTpl(b); commit(true);
+  S.layout = L.id; S.view = null; S.sel = null; S.tool = 'select';
+  renderAll();
+  setTimeout(() => { const f = $('#layName'); if (f) { f.focus(); f.select(); } }, 30);
+}
+function deleteLayout() {
+  const b = real(tpl()), L = curLayout(); if (!L) return;
+  const i = b.layouts.indexOf(L);
+  const users = S.cards.filter((c) => c.templateId === b.id && c.layout === L.id);
+  S.view = null; b.layouts.splice(i, 1);
+  users.forEach((c) => { delete c.layout; saveCard(c); });
+  S.layout = null; S.sel = null;
+  saveTpl(b); commit(true); renderAll();
+  toast(`Deleted the ${L.name} layout${users.length ? `; ${users.length} card${users.length > 1 ? 's' : ''} now use Base` : ''}`, () => {
+    const t2 = baseTpl(); if (!t2) return;
+    t2.layouts = t2.layouts || []; t2.layouts.splice(i, 0, L);
+    users.forEach((c) => { c.layout = L.id; saveCard(c); });
+    saveTpl(t2); commit(true); S.layout = L.id; S.view = null; renderAll();
+  });
+}
+
+function layNoteInner(r) {
+  const lay = curLayout(), br = lay && real(tpl()).regions.find((x) => x.id === r.id);
+  if (!br) return '';
+  const changed = diffWords(layoutDiff(br, r));
+  return changed.length
+    ? `In <b>${esc(lay.name)}</b>, this box differs from Base: ${esc(changed.join(', '))}. <button type="button" class="btn small" id="rReset">Reset to Base</button>`
+    : `In <b>${esc(lay.name)}</b>, this box matches Base. Anything you change here applies only to this layout.`;
+}
+function refreshLayNote() {
+  const n = $('#right .laynote'), r = region();
+  if (!n || !r || !S.layout) return;
+  const html = layNoteInner(r); if (n.innerHTML !== html) n.innerHTML = html;
+}
+document.addEventListener('click', (e) => {
+  if (!e.target.closest || !e.target.closest('#rReset')) return;
+  const r = region(), br = r && S.layout && real(tpl()).regions.find((x) => x.id === r.id);
+  if (!br) return;
+  for (const k of Object.keys(br)) if (!BASE_ONLY.includes(k)) r[k] = clone(br[k]);
+  commit(); renderAll();
+});
+
 /* ======================================================= tools & selection */
-function setTool(k) { S.tool = k; if (k !== 'select') S.sel = null; renderLeft(); renderRight(); requestRender(); }
+function setTool(k) { if (k !== 'select' && S.layout && S.mode === 'design') { baseOnly('add boxes'); return; } S.tool = k; if (k !== 'select') S.sel = null; renderLeft(); renderRight(); requestRender(); }
 function select(id) {
   if (S.sel === id) return;
   S.sel = id; S.tool = 'select';
@@ -889,7 +1022,7 @@ function fontOptions(sel) {
 const segHTML = (path, opts, cur) => `<div class="seg wide" data-seg="${path}">${opts.map(([v, l, tip]) =>
   `<button type="button" data-v="${v}" class="${String(cur) === String(v) ? 'on' : ''}"${tip ? ` title="${tip}"` : ''}>${l}</button>`).join('')}</div>`;
 const numHTML = (path, val, unit, step = 0.5, min = '', extra = '') => `<div class="unit"><input type="number" data-f="${path}"${unit === 'len' ? ' data-u="len"' : ''} value="${unit === 'len' ? toU(val) : val}" step="${unit === 'len' ? (U() === 'in' ? 0.01 : step) : step}"${min !== '' ? ` min="${min}"` : ''}${extra}><span>${unit === 'len' ? U() : unit}</span></div>`;
-const colorHTML = (path, val, allowNone) => `<div class="row"><input type="color" data-f="${path}" value="${/^#[0-9a-f]{6}$/i.test(val || '') ? val : '#000000'}" aria-label="Colour">
+const colorHTML = (path, val, allowNone) => `<div class="row"><input type="color" list="cfSwatches" data-f="${path}" value="${/^#[0-9a-f]{6}$/i.test(val || '') ? val : '#000000'}" aria-label="Colour">
   <input type="text" data-f="${path}" data-hex value="${esc(val || '')}" placeholder="${allowNone ? 'None' : '#000000'}" spellcheck="false"></div>`;
 
 function rtEditor(id, path, value, rows = 4, placeholder = '') {
@@ -977,7 +1110,8 @@ function renderRight() {
   if (!r) return renderCardSettings();
   const tx = r.text;
   const isText = r.kind === 'text', isImg = r.kind === 'image';
-  R.innerHTML = `
+  const lay = curLayout();
+  R.innerHTML = `${lay ? `<div class="laynote">${layNoteInner(r)}</div>` : ''}
   <div class="sec"><h3>${{ text: 'Text box', image: 'Image box', shape: 'Shape' }[r.kind]}<span class="grow"></span>
     <button class="btn icon ghost" id="rDup" title="Duplicate (${MOD}+D)" aria-label="Duplicate"><svg width="15" height="15" viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
     <button class="btn icon ghost" id="rDel" title="Delete (Del)" aria-label="Delete"><svg width="15" height="15" viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.7 9h5.6l.7-9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></h3>
@@ -1026,6 +1160,7 @@ function renderRight() {
   </div>`;
   bindInspector(R, r);
   bindRT(R);
+  if (lay) for (const id of ['rDup', 'rDel', 'rFwd', 'rBack']) { const b = $('#' + id); if (b) { b.disabled = true; b.title = 'Switch to Base to add, delete or reorder boxes'; } }
   $('#rDup').onclick = duplicateRegion;
   $('#rDel').onclick = deleteRegion;
   $('#rFwd').onclick = () => reorder(1);
@@ -1106,8 +1241,30 @@ function updatePosFields() {
   const r = region(); const pf = $('#posFields'); if (!r || !pf) return;
   $$('input', pf).forEach((i) => { if (document.activeElement !== i) i.value = toU(r[i.dataset.f]); });
 }
+function renderLayoutSettings(L) {
+  const R = $('#right'), t = tpl(), b = real(t);
+  const users = cardsOf(b).filter((c) => c.layout === L.id).length;
+  const changedBoxes = b.regions.filter((r) => L.regions && L.regions[r.id]);
+  R.innerHTML = `<div class="sec"><h3>Layout</h3>
+    <div class="fld"><label class="f" for="layName">Name</label><input type="text" id="layName" value="${esc(L.name)}"></div>
+    <div class="fld"><label class="f">Card background</label>${colorHTML('bg', t.bg)}</div>
+    <p class="hint">${users ? `${users} card${users > 1 ? 's use' : ' uses'} this layout.` : 'No cards use this layout yet. Pick it in a card’s Layout menu.'}</p>
+    <div class="row" style="margin-top:12px"><button class="btn" id="layDup">Duplicate</button><button class="btn danger-text" id="layDel">Delete layout</button></div>
+  </div>
+  <div class="sec"><h3>Changed in this layout</h3>${changedBoxes.length ? `<ul class="layers">${changedBoxes.map((r) => `<li class="layer" data-id="${r.id}"><span class="k">${KIND_TAG[r.kind]}</span><span class="nm">${esc(r.label)}<br><span class="sub">${esc(diffWords(L.regions[r.id]).join(', '))}</span></span></li>`).join('')}</ul>`
+      : '<p class="hint">Nothing yet. Click a box on the card and change its colours, font, position, fixed text or picture, or hide it.</p>'}</div>
+  <div class="sec"><p class="hint">Every layout shares the same boxes, fields and card size. To add, delete or reorder boxes, or resize the card, switch to Base.</p></div>`;
+  bindInspector(R, t);
+  const nm = $('#layName', R);
+  nm.oninput = () => { L.name = nm.value.trim() || 'Layout'; saveTpl(b); renderLeftSoon(); renderOverlay(); };
+  nm.onchange = () => { commit(true); renderLeft(); };
+  $('#layDup', R).onclick = newLayout;
+  $('#layDel', R).onclick = deleteLayout;
+  $$('.layer[data-id]', R).forEach((li) => li.onclick = () => select(li.dataset.id));
+}
 function renderCardSettings() {
   const R = $('#right'), t = tpl();
+  if (curLayout()) return renderLayoutSettings(curLayout());
   const pi = SIZES.findIndex(([, w, h]) => (w === t.w && h === t.h) || (w === t.h && h === t.w));
   R.innerHTML = `<div class="sec"><h3>Card</h3>
     <div class="fld"><label class="f" for="tName">Template name</label><input type="text" id="tName" value="${esc(t.name)}"></div>
@@ -1148,7 +1305,9 @@ function resizeCard(w, h) {
 }
 
 /* region actions */
+function baseOnly(what) { toast(`Layouts share one set of boxes. Switch to Base to ${what}; here you can hide a box instead.`); }
 function duplicateRegion() {
+  if (S.layout) { baseOnly('add boxes'); return; }
   const t = tpl(), r = region(); if (!r) return;
   const c = clone(r); c.id = uid(); c.x = round(Math.min(r.x + 2, t.w - r.w), 3); c.y = round(Math.min(r.y + 2, t.h - r.h), 3);
   c.label = r.label + ' copy';
@@ -1157,12 +1316,15 @@ function duplicateRegion() {
   S.sel = c.id; commit(); renderAll();
 }
 function deleteRegion() {
+  if (S.layout) { baseOnly('delete boxes'); return; }
   const t = tpl(), r = region(); if (!r) return;
   t.regions = t.regions.filter((x) => x !== r);
+  for (const L of t.layouts || []) if (L.regions) delete L.regions[r.id];
   S.sel = null; commit(); renderAll();
   toast(`Deleted ${r.label}`, () => { undo(); if (tpl() && tpl().regions.some((x) => x.id === r.id)) { S.sel = r.id; renderAll(); } });
 }
 function reorder(d) {
+  if (S.layout) { baseOnly('change which box is in front'); return; }
   const t = tpl(), r = region(); if (!r) return;
   const i = t.regions.indexOf(r), j = clamp(i + d, 0, t.regions.length - 1);
   if (i === j) return;
@@ -1198,6 +1360,8 @@ function bindImgField(el, get, set) {
 function newCard(silent) {
   const t = tpl();
   const c = { id: uid(), templateId: t.id, values: {}, created: Date.now(), order: Date.now() };
+  const lay = S.mode === 'cards' ? card() && card().layout : S.layout;
+  if (lay && layoutById(t, lay)) c.layout = lay;
   S.cards.push(c); saveCard(c);
   S.cardId = c.id;
   if (silent === true) return c;
@@ -1243,14 +1407,17 @@ function renderCardForm() {
   R.innerHTML = `<div class="sec"><h3>${esc(cardLabel(c, t))}<span class="grow"></span>
       <button class="btn icon ghost" id="cDup" title="Duplicate card" aria-label="Duplicate card"><svg width="15" height="15" viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
       <button class="btn icon ghost" id="cDel" title="Delete card" aria-label="Delete card"><svg width="15" height="15" viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.7 9h5.6l.7-9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></h3>
+    ${layoutsOf(t).length ? `<div class="fld"><label class="f" for="cLayout">Layout</label><select id="cLayout"><option value="">Base</option>${layoutsOf(t).map((l) => `<option value="${l.id}"${c.layout === l.id ? ' selected' : ''}>${esc(l.name)}</option>`).join('')}</select></div>` : ''}
     ${fr.length ? '' : '<p class="hint">This template has nothing that changes per card. In Design, set a box to “Changes per card”.</p>'}
     ${fr.map((r) => r.kind === 'image'
-      ? `<div class="fld" data-key="${esc(r.key)}"><label class="f">${esc(r.label)}</label>${imgFieldHTML('img_' + r.id, c.values[r.key])}</div>`
-      : `<div class="fld" data-key="${esc(r.key)}"><label class="f" for="fld_${r.id}">${esc(r.label)}${r.text.def ? ` <span class="muted">— blank uses “${esc(r.text.def)}”</span>` : ''}</label>
+      ? `<div class="fld" data-key="${esc(r.key)}"><label class="f">${esc(r.label)}${hiddenHere(c, r)}</label>${imgFieldHTML('img_' + r.id, c.values[r.key])}</div>`
+      : `<div class="fld" data-key="${esc(r.key)}"><label class="f" for="fld_${r.id}">${esc(r.label)}${hiddenHere(c, r)}${r.text.def ? ` <span class="muted">— blank uses “${esc(r.text.def)}”</span>` : ''}</label>
          ${rtEditor('fld_' + r.id, '', typeof c.values[r.key] === 'string' ? c.values[r.key] : '', Math.min(8, Math.max(1, Math.round(r.h / 6))), r.text.sample || '')}<div class="ovnote" hidden></div></div>`).join('')}
   </div>`;
   $('#cDup').onclick = duplicateCard;
   $('#cDel').onclick = deleteCard;
+  const cl = $('#cLayout');
+  if (cl) cl.onchange = () => { if (cl.value) c.layout = cl.value; else delete c.layout; saveCard(c); requestRender(); thumbsDirty(); renderCardForm(); };
   for (const r of fr) {
     if (r.kind === 'image') {
       bindImgField($('#img_' + r.id), () => c.values[r.key], (ref) => { if (ref) c.values[r.key] = ref; else delete c.values[r.key]; saveCard(c); renderCardForm(); requestRender(); thumbsDirty(); });
@@ -1263,6 +1430,11 @@ function renderCardForm() {
     }
   }
   bindRT(R);
+}
+function hiddenHere(c, r) {
+  if (!c.layout) return '';
+  const e = tplFor(c).regions.find((x) => x.id === r.id);
+  return e && e.hidden ? ' <span class="muted">— not shown in this layout</span>' : '';
 }
 function updateOverflowNotes() {
   const t = tpl(); if (!t) return;
@@ -1364,7 +1536,54 @@ function libraryDialog(tab = 'symbols') {
   };
   draw();
 }
-function symbolsChanged() { CF.setSymbols(expandSymbols(S.symbols)); requestRender(); thumbsDirty(); }
+function symbolsChanged() { CF.setSymbols(expandSymbols(S.symbols)); requestRender(); thumbsDirty(); refreshSwatches(); }
+// Colour pickers suggest your symbols' colours: a badge's fill, or the main colour of a picture.
+function mainColour(im) {
+  const n = 24, c = document.createElement('canvas'); c.width = n; c.height = n;
+  const g = c.getContext('2d'); g.drawImage(im.el, 0, 0, n, n);
+  const d = g.getImageData(0, 0, n, n).data;
+  let r = 0, gg = 0, b = 0, w = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] < 200) continue;
+    const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]);
+    const l = (mx + mn) / 510, sat = mx ? (mx - mn) / mx : 0;
+    if (l > 0.88 || l < 0.1) continue; // skip highlights and deep shadow
+    const k = sat * sat * (l > 0.25 && l < 0.75 ? 1 : 0.3); r += d[i] * k; gg += d[i + 1] * k; b += d[i + 2] * k; w += k;
+  }
+  if (!w) return null;
+  const hex = (c) => '#' + c.map((v) => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0')).join('');
+  const main = [r / w, gg / w, b / w];
+  // the same hue, pale enough for black text on top
+  const [h, , s] = rgbToHsl(...main);
+  return [hex(main), hex(hslToRgb(h, 0.8, Math.max(s, 0.55)))];
+}
+function rgbToHsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, dd = mx - mn;
+  if (!dd) return [0, l, 0];
+  const s = l > 0.5 ? dd / (2 - mx - mn) : dd / (mx + mn);
+  const h = mx === r ? ((g - b) / dd + (g < b ? 6 : 0)) : mx === g ? (b - r) / dd + 2 : (r - g) / dd + 4;
+  return [h / 6, l, s];
+}
+function hslToRgb(h, l, s) {
+  const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+  const f = (t) => { t = (t + 1) % 1; return 255 * (t < 1 / 6 ? p + (q - p) * 6 * t : t < 0.5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p); };
+  return [f(h + 1 / 3), f(h), f(h - 1 / 3)];
+}
+function refreshSwatches() {
+  let dl = $('#cfSwatches');
+  if (!dl) { dl = document.createElement('datalist'); dl.id = 'cfSwatches'; document.body.appendChild(dl); }
+  const cols = [];
+  for (const s of S.symbols) {
+    if (s.kind === 'image' && s.ref) {
+      const im = CF.getImage(s.ref);
+      if (!im) { CF.whenImagesReady([s.ref]).then(() => { if (CF.imageStatus(s.ref) === 'ok') refreshSwatches(); }); continue; }
+      try { const c = mainColour(im); if (c) cols.push(...c); } catch (_) { /* unreadable picture */ }
+    } else if (s.fill) cols.push(s.fill);
+  }
+  const html = [...new Set(cols.map((c) => c.toLowerCase()))].map((c) => `<option value="${c}">`).join('');
+  if (dl.innerHTML !== html) dl.innerHTML = html;
+}
 function expandSymbols(list) {
   const out = [];
   for (const s of list) for (const code of String(s.code || '').split(',').map((x) => x.trim()).filter(Boolean)) out.push(Object.assign({}, s, { code }));
@@ -1416,10 +1635,10 @@ function importDialog() {
   const refresh = () => {
     rows = parseRows(ta.value);
     const head = rows[0] || [];
-    map = head.map((h) => { const n = norm(h); const m = fr.find((r) => norm(r.key) === n || norm(r.label) === n) || fr.find((r) => n && (norm(r.label).includes(n) || n.includes(norm(r.label)))); return m ? m.key : ''; });
+    map = head.map((h) => { const n = norm(h); if (layoutsOf(t).length && (n === 'layout' || n === 'frame')) return '__layout'; const m = fr.find((r) => norm(r.key) === n || norm(r.label) === n) || fr.find((r) => n && (norm(r.label).includes(n) || n.includes(norm(r.label)))); return m ? m.key : ''; });
     $('#impInfo', sh).textContent = rows.length > 1 ? `${rows.length - 1} cards found` : '';
     $('#impMap', sh).innerHTML = head.length ? `<table class="maptbl"><tr><th>Column</th><th>First value</th><th>Goes into</th></tr>${head.map((h, i) => `<tr><td>${esc(h)}</td><td class="muted">${esc(String((rows[1] || [])[i] || '').slice(0, 40))}</td>
-      <td><select data-col="${i}"><option value="">Leave out</option>${fr.map((r) => `<option value="${esc(r.key)}"${map[i] === r.key ? ' selected' : ''}>${esc(r.label)}</option>`).join('')}</select></td></tr>`).join('')}</table>` : '';
+      <td><select data-col="${i}"><option value="">Leave out</option>${fr.map((r) => `<option value="${esc(r.key)}"${map[i] === r.key ? ' selected' : ''}>${esc(r.label)}</option>`).join('')}${layoutsOf(t).length ? `<option value="__layout"${map[i] === '__layout' ? ' selected' : ''}>Layout (by name)</option>` : ''}</select></td></tr>`).join('')}</table>` : '';
     $$('[data-col]', sh).forEach((s) => s.onchange = () => { map[+s.dataset.col] = s.value; });
   };
   ta.oninput = refresh;
@@ -1427,16 +1646,20 @@ function importDialog() {
   const doImport = () => {
     if (rows.length < 2) { $('#impInfo', sh).textContent = 'Paste a header row and at least one card.'; return; }
     if (!map.some(Boolean)) { $('#impInfo', sh).textContent = 'Choose where at least one column goes.'; return; }
-    const made = [];
+    const made = [], unknown = new Set();
     const base = Date.now();
     rows.slice(1).forEach((row, i) => {
       const c = { id: uid(), templateId: t.id, values: {}, created: base + i, order: base + i };
-      map.forEach((k, j) => { if (k && row[j] != null && row[j] !== '') c.values[k] = row[j]; });
+      map.forEach((k, j) => {
+        if (!k || row[j] == null || row[j] === '') return;
+        if (k === '__layout') { const L = layoutsOf(t).find((l) => norm(l.name) === norm(row[j])); if (L) c.layout = L.id; else unknown.add(String(row[j])); return; }
+        c.values[k] = row[j];
+      });
       S.cards.push(c); saveCard(c); made.push(c);
     });
     closeModal();
     S.cardId = made[0].id; S.mode = 'cards'; renderAll();
-    toast(`Imported ${made.length} cards`, () => { S.cards = S.cards.filter((c) => !made.includes(c)); made.forEach((c) => Store.del('cards', c.id)); S.cardId = null; renderAll(); });
+    toast(`Imported ${made.length} cards${unknown.size ? `. No layout called ${[...unknown].slice(0, 3).join(', ')}, so those use Base` : ''}`, () => { S.cards = S.cards.filter((c) => !made.includes(c)); made.forEach((c) => Store.del('cards', c.id)); S.cardId = null; renderAll(); });
   };
 }
 
@@ -1463,6 +1686,7 @@ async function readyToDraw(t, values) {
   CF.clearFontCache();
 }
 async function cardPng(t, c, dpi) {
+  t = tplFor(c, t);
   await readyToDraw(t, c.values);
   const cv = CF.cardCanvas(t, c.values, dpi);
   return new Promise((r) => cv.toBlob(r, 'image/png'));
@@ -1535,8 +1759,9 @@ function printDialog() {
         if (!k && o.marks) cropMarks(doc, L, t);
         setSave(`Rendering ${i + 1} of ${list.length}…`);
         if (!cache.has(c.id)) {
-          await readyToDraw(t, c.values);
-          const cv = CF.cardCanvas(t, c.values, 300);
+          const tc = tplFor(c, t);
+          await readyToDraw(tc, c.values);
+          const cv = CF.cardCanvas(tc, c.values, 300);
           const flat = document.createElement('canvas'); flat.width = cv.width; flat.height = cv.height;
           const fx = flat.getContext('2d'); fx.fillStyle = '#ffffff'; fx.fillRect(0, 0, flat.width, flat.height); fx.drawImage(cv, 0, 0);
           cache.set(c.id, flat.toDataURL('image/jpeg', 0.93));

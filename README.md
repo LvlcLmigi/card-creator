@@ -6,6 +6,13 @@ Draw boxes on a blank card, give each one a job (text, image or shape), save it 
 template, then fill in cards from it. Exports single PNGs at 300 dpi, a ZIP of every
 card, or a print-ready PDF sheet with crop marks.
 
+## Layouts
+
+A template can have several layouts: the same boxes and fields, with a different look.
+In Design, add one under **Layouts**, then change colours, fonts, positions, fixed text or
+pictures, or hide boxes; only cards using that layout change. Each card picks its layout in
+Cards mode, or from a `Layout` column when importing rows.
+
 ## Where things are saved
 
 Everything you make is saved in your own browser (IndexedDB), pictures included.
