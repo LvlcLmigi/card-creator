@@ -1052,6 +1052,311 @@
      }
     }
    ]
+  },
+  {
+   "id": "resourcetpl1",
+   "name": "Resource",
+   "w": 63,
+   "h": 88,
+   "radius": 3,
+   "bg": "#ffffff",
+   "grid": 1,
+   "regions": [
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 83,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "rsframe0001",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "frame",
+     "keyAuto": true,
+     "kind": "shape",
+     "label": "Frame",
+     "radius": 2,
+     "shape": "round",
+     "source": "fixed",
+     "stroke": "#1b1b1b",
+     "strokeW": 0.8,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 58,
+     "x": 2.5,
+     "y": 2.5
+    },
+    {
+     "fill": "#1b1b1b",
+     "fillA": 1,
+     "h": 8.5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "rsname00001",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "name",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Name",
+     "radius": 1.2,
+     "shape": "round",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "center",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 8,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Mind Stone",
+      "size": 14,
+      "valign": "middle"
+     },
+     "w": 53,
+     "x": 5,
+     "y": 5
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 66.5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "rsart000001",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "art",
+     "keyAuto": true,
+     "kind": "image",
+     "label": "Art",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "#1b1b1b",
+     "strokeW": 0.4,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 53,
+     "x": 5,
+     "y": 14.5
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 3.2,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "rslabel0001",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "label",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Label",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "center",
+      "bold": true,
+      "color": "#6b675f",
+      "content": "RESOURCE",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 6.5,
+      "valign": "top"
+     },
+     "w": 53,
+     "x": 5,
+     "y": 81.5
+    }
+   ],
+   "layouts": [
+    {
+     "id": "rlmind",
+     "name": "Mind",
+     "tpl": {},
+     "regions": {
+      "rsname00001": {
+       "fill": "#9d6719"
+      },
+      "rsframe0001": {
+       "stroke": "#593a0c"
+      },
+      "rsart000001": {
+       "stroke": "#593a0c"
+      },
+      "rslabel0001": {
+       "text": {
+        "color": "#593a0c"
+       }
+      }
+     }
+    },
+    {
+     "id": "rlpower",
+     "name": "Power",
+     "tpl": {},
+     "regions": {
+      "rsname00001": {
+       "fill": "#85199d"
+      },
+      "rsframe0001": {
+       "stroke": "#4b0c59"
+      },
+      "rsart000001": {
+       "stroke": "#4b0c59"
+      },
+      "rslabel0001": {
+       "text": {
+        "color": "#4b0c59"
+       }
+      }
+     }
+    },
+    {
+     "id": "rlreality",
+     "name": "Reality",
+     "tpl": {},
+     "regions": {
+      "rsname00001": {
+       "fill": "#9d2719"
+      },
+      "rsframe0001": {
+       "stroke": "#59140c"
+      },
+      "rsart000001": {
+       "stroke": "#59140c"
+      },
+      "rslabel0001": {
+       "text": {
+        "color": "#59140c"
+       }
+      }
+     }
+    },
+    {
+     "id": "rlsoul",
+     "name": "Soul",
+     "tpl": {},
+     "regions": {
+      "rsname00001": {
+       "fill": "#9d4219"
+      },
+      "rsframe0001": {
+       "stroke": "#59240c"
+      },
+      "rsart000001": {
+       "stroke": "#59240c"
+      },
+      "rslabel0001": {
+       "text": {
+        "color": "#59240c"
+       }
+      }
+     }
+    },
+    {
+     "id": "rlspace",
+     "name": "Space",
+     "tpl": {},
+     "regions": {
+      "rsname00001": {
+       "fill": "#196a9d"
+      },
+      "rsframe0001": {
+       "stroke": "#0c3b59"
+      },
+      "rsart000001": {
+       "stroke": "#0c3b59"
+      },
+      "rslabel0001": {
+       "text": {
+        "color": "#0c3b59"
+       }
+      }
+     }
+    },
+    {
+     "id": "rltime",
+     "name": "Time",
+     "tpl": {},
+     "regions": {
+      "rsname00001": {
+       "fill": "#199d4b"
+      },
+      "rsframe0001": {
+       "stroke": "#0c5929"
+      },
+      "rsart000001": {
+       "stroke": "#0c5929"
+      },
+      "rslabel0001": {
+       "text": {
+        "color": "#0c5929"
+       }
+      }
+     }
+    }
+   ],
+   "created": 1796420000000,
+   "updated": 1796420000000
   }
  ],
  "cards": [
@@ -1114,6 +1419,90 @@
     "points": "",
     "rules": "**Action** - {Mind}{Mind}: ",
     "type": ""
+   }
+  },
+  {
+   "id": "rescardmind",
+   "templateId": "resourcetpl1",
+   "layout": "rlmind",
+   "created": 1796420000000,
+   "order": 1796420000000,
+   "updated": 1796420000000,
+   "values": {
+    "name": "Mind Stone",
+    "art": {
+     "url": "images/resources/res-mind.jpg"
+    }
+   }
+  },
+  {
+   "id": "rescardpower",
+   "templateId": "resourcetpl1",
+   "layout": "rlpower",
+   "created": 1796420000001,
+   "order": 1796420000001,
+   "updated": 1796420000000,
+   "values": {
+    "name": "Power Stone",
+    "art": {
+     "url": "images/resources/res-power.jpg"
+    }
+   }
+  },
+  {
+   "id": "rescardreality",
+   "templateId": "resourcetpl1",
+   "layout": "rlreality",
+   "created": 1796420000002,
+   "order": 1796420000002,
+   "updated": 1796420000000,
+   "values": {
+    "name": "Reality Stone",
+    "art": {
+     "url": "images/resources/res-reality.jpg"
+    }
+   }
+  },
+  {
+   "id": "rescardsoul",
+   "templateId": "resourcetpl1",
+   "layout": "rlsoul",
+   "created": 1796420000003,
+   "order": 1796420000003,
+   "updated": 1796420000000,
+   "values": {
+    "name": "Soul Stone",
+    "art": {
+     "url": "images/resources/res-soul.jpg"
+    }
+   }
+  },
+  {
+   "id": "rescardspace",
+   "templateId": "resourcetpl1",
+   "layout": "rlspace",
+   "created": 1796420000004,
+   "order": 1796420000004,
+   "updated": 1796420000000,
+   "values": {
+    "name": "Space Stone",
+    "art": {
+     "url": "images/resources/res-space.jpg"
+    }
+   }
+  },
+  {
+   "id": "rescardtime",
+   "templateId": "resourcetpl1",
+   "layout": "rltime",
+   "created": 1796420000005,
+   "order": 1796420000005,
+   "updated": 1796420000000,
+   "values": {
+    "name": "Time Stone",
+    "art": {
+     "url": "images/resources/res-time.jpg"
+    }
    }
   }
  ],

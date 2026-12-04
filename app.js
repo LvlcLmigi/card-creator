@@ -580,7 +580,7 @@ $('#tplBtn').onclick = (e) => {
   const extra = ((siteLibrary && siteLibrary.templates) || []).filter((x) => !S.templates.some((y) => y.id === x.id));
   if (extra.length) {
     items.push('-', { head: 'From the site’s library' });
-    extra.forEach((x) => items.push({ label: 'Add “' + x.name + '”', hint: (x.layouts || []).length ? `${x.layouts.length} layouts` : '', action: () => addLibraryTemplate(x) }));
+    extra.forEach((x) => items.push({ label: 'Add “' + x.name + '”', hint: [((siteLibrary.cards || []).filter((c) => c.templateId === x.id).length || '') && `${(siteLibrary.cards || []).filter((c) => c.templateId === x.id).length} cards`, (x.layouts || []).length && `${x.layouts.length} layouts`].filter(Boolean).join(', '), action: () => addLibraryTemplate(x) }));
   }
   items.push('-', { label: 'New template…', action: newTemplateDialog });
   if (tpl()) {
@@ -595,8 +595,11 @@ function loadSiteLibrary() { Store.seed().then((d) => { siteLibrary = d; }).catc
 function addLibraryTemplate(x) {
   const t = clone(x); t.updated = Date.now();
   S.templates.push(t); saveTpl(t);
+  // cards that come with it (e.g. a ready-made set), unless this browser already has them
+  const extra = ((siteLibrary && siteLibrary.cards) || []).filter((c) => c.templateId === t.id && !S.cards.some((y) => y.id === c.id)).map(clone);
+  extra.forEach((c) => { S.cards.push(c); saveCard(c); });
   openTemplate(t.id);
-  toast(`Added “${t.name}”. To move a card onto it, use the Template menu on the card.`);
+  toast(extra.length ? `Added “${t.name}” with ${extra.length} cards` : `Added “${t.name}”. To move a card onto it, use the Template menu on the card.`);
 }
 function openTemplate(id) {
   commit(true);
