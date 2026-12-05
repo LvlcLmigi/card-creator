@@ -31,7 +31,7 @@ staying behind the rules panel and text. Backgrounds live in `images/backgrounds
 
 The art runs behind the rules down to a white stats strip. A dark frosted panel fades up
 into the art behind white rules text; the name has a white outline so a character's head can
-pass behind it. Every layout shares one muted hex-pattern background (`images/wallpapers/wall-base.jpg`); the type line colour marks the archetype.
+pass behind it. Every layout shares one background, a grey gradient with an angled shimmer (`images/backgrounds/bg-shimmer.jpg`); the type line colour marks the archetype.
 
 Text boxes can have a **shadow**, **outline** or **glow** (Text style → Effect).
 
