@@ -2946,13 +2946,6 @@
       "fa3type05": {
        "fill": "#9c7c4c",
        "fillA": 0.9
-      },
-      "fa3art03": {
-       "image": {
-        "ref": {
-         "url": "images/wallpapers/wall-mind.jpg"
-        }
-       }
       }
      }
     },
@@ -2964,13 +2957,6 @@
       "fa3type05": {
        "fill": "#785380",
        "fillA": 0.9
-      },
-      "fa3art03": {
-       "image": {
-        "ref": {
-         "url": "images/wallpapers/wall-power.jpg"
-        }
-       }
       }
      }
     },
@@ -2982,13 +2968,6 @@
       "fa3type05": {
        "fill": "#a3463b",
        "fillA": 0.9
-      },
-      "fa3art03": {
-       "image": {
-        "ref": {
-         "url": "images/wallpapers/wall-reality.jpg"
-        }
-       }
       }
      }
     },
@@ -3000,13 +2979,6 @@
       "fa3type05": {
        "fill": "#b3633f",
        "fillA": 0.9
-      },
-      "fa3art03": {
-       "image": {
-        "ref": {
-         "url": "images/wallpapers/wall-soul.jpg"
-        }
-       }
       }
      }
     },
@@ -3018,13 +2990,6 @@
       "fa3type05": {
        "fill": "#477694",
        "fillA": 0.9
-      },
-      "fa3art03": {
-       "image": {
-        "ref": {
-         "url": "images/wallpapers/wall-space.jpg"
-        }
-       }
       }
      }
     },
@@ -3036,13 +3001,6 @@
       "fa3type05": {
        "fill": "#4d8261",
        "fillA": 0.9
-      },
-      "fa3art03": {
-       "image": {
-        "ref": {
-         "url": "images/wallpapers/wall-time.jpg"
-        }
-       }
       }
      }
     }
