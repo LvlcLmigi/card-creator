@@ -71,4 +71,4 @@ backup are embedded in the file, so you don't need to update `images/`.)
 `[font=Cinzel]…[/font]` · `[color=#d23a3a]…[/color]` · `[caps]…[/caps]` ·
 `# heading` · `> flavour line` · `- bullet` · `---` (rule) ·
 `[center]` / `[right]` / `[justify]` at the start of a line ·
-`{Soul}` symbol · `{2}` number pip · `{{name}}` another field's value
+`{-}` em dash · `{Soul}` symbol · `{2}` number pip · `{{name}}` another field's value

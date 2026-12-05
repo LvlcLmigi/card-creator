@@ -198,6 +198,7 @@
       }
       if (c === '{') {
         const m = s.slice(i).match(/^\{([A-Za-z0-9+\-/.~]{1,16})\}/);
+        if (m && m[1] === '-') { buf += '\u2014'; i += m[0].length - 1; continue; } // {-} is an em dash
         if (m) { push(); runs.push(Object.assign({ sym: m[1] }, cloneStyle(st))); i += m[0].length - 1; continue; }
       }
       buf += c;

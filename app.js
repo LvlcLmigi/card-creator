@@ -1623,7 +1623,7 @@ function helpDialog() {
     ['**bold**', 'bold'], ['*italic* or _italic_', 'italic'], ['***both***', 'bold italic'], ['__underline__', 'underline'], ['~~strike~~', 'strikethrough'],
     ['[size=12]…[/size]', 'size in points; also [size=+2], [size=80%]'], ['[font=Cinzel]…[/font]', 'any font from the list, or one you uploaded'],
     ['[color=#d23a3a]…[/color]', 'colour, as a hex code or a name such as red'], ['[caps]…[/caps]', 'capitals'], ['[b] [i] [u] [s] … [/]', 'tag forms; [/] closes the last one'],
-    ['{Power}', 'a symbol from your library, by any of its codes'], ['{2}  {X}', 'a number pip'], ['{{name}}', 'the value of another field on the same card'],
+    ['{-}', 'an em dash (—)'], ['{Power}', 'a symbol from your library, by any of its codes'], ['{2}  {X}', 'a number pip'], ['{{name}}', 'the value of another field on the same card'],
     ['blank line', 'a gap between paragraphs'], ['# Heading', 'larger, bold line (## and ### for smaller)'], ['> Flavour', 'an italic line'],
     ['- item', 'a bullet'], ['---', 'a horizontal rule'], ['[center] at line start', 'align that line; also [right], [left], [justify]'], ['\\*', 'a literal * (works for any character)'],
   ];
