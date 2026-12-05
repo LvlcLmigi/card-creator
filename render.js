@@ -733,9 +733,12 @@
       const x = r.x * s, y = r.y * s, w = r.w * s, h = r.h * s;
       const im = r.kind === 'image' && val ? CF.getImage(val) : null;
       const fx = boxEffects(r);
+      // per-card extras stored with the card's values: a tint and a picture position for this box
+      const vals = opts.values || {};
+      const ex = r.kind === 'image' ? { s, tint: r.tintable ? vals['@tint:' + r.key] : null, pos: r.movable ? vals['@pos:' + r.key] : null, mode: r.tintMode } : null;
       if (fx) {
         // fill, border, frosted backdrop (and an image box's picture) on one layer, faded together
-        drawBoxLayer(ctx, r, x, y, w, h, s, fx, im ? (g) => drawPicture(g, r, im, x, y, w, h) : null);
+        drawBoxLayer(ctx, r, x, y, w, h, s, fx, im ? (g) => drawPicture(g, r, im, x, y, w, h, ex) : null);
         ctx.save();
         shapePath(ctx, r, x, y, w, h, s);
         ctx.clip();
@@ -750,7 +753,7 @@
       ctx.save();
       ctx.clip();
       if (r.kind === 'image') {
-        if (im) drawPicture(ctx, r, im, x, y, w, h);
+        if (im) drawPicture(ctx, r, im, x, y, w, h, ex);
         else if (opts.design || opts.placeholders) drawPlaceholder(ctx, x, y, w, h, r.label || 'Image', s);
       } else if (r.kind === 'text' && val) {
         info[r.id] = drawBoxText(ctx, r, val, x, y, w, h, s);
@@ -763,17 +766,44 @@
     return info;
   };
 
-  function drawPicture(g, r, im, x, y, w, h) {
+  // ex (optional): { s: px per mm, pos: {x, y, s} card's own offset (mm) and zoom, tint: {color, amount}, mode: blend }
+  function drawPicture(g, r, im, x, y, w, h, ex) {
     const fit = (r.image && r.image.fit) || 'cover';
     let dw = w, dh = h;
     if (fit !== 'stretch') {
       const sc = fit === 'cover' ? Math.max(w / im.width, h / im.height) : Math.min(w / im.width, h / im.height);
       dw = im.width * sc; dh = im.height * sc;
     }
+    const pos = ex && ex.pos;
+    const zoom = pos && +pos.s > 0 ? +pos.s : 1;
+    dw *= zoom; dh *= zoom;
     // where the picture sits when it doesn't fill the box exactly (or which part shows when it overflows)
     const ax = { left: 0, center: 0.5, right: 1 }[(r.image && r.image.align) || 'center'] ?? 0.5;
     const ay = { top: 0, middle: 0.5, bottom: 1 }[(r.image && r.image.valign) || 'middle'] ?? 0.5;
-    drawImageHQ(g, im, x + (w - dw) * ax, y + (h - dh) * ay, dw, dh);
+    const u = (ex && ex.s) || 1;
+    const dx = x + (w - dw) * ax + (pos ? (+pos.x || 0) * u : 0);
+    const dy = y + (h - dh) * ay + (pos ? (+pos.y || 0) * u : 0);
+    const tint = ex && ex.tint;
+    if (!tint || !tint.color || !(+tint.amount > 0)) { drawImageHQ(g, im, dx, dy, dw, dh); return; }
+    // tinted: picture on its own layer, colour blended over it, then trimmed back to the picture's own shape
+    const m = g.getTransform ? g.getTransform() : { a: 1, d: 1, e: 0, f: 0 };
+    const X0 = Math.floor(m.a * x + m.e), Y0 = Math.floor(m.d * y + m.f);
+    const W = Math.max(1, Math.ceil(m.a * (x + w) + m.e) - X0), H = Math.max(1, Math.ceil(m.d * (y + h) + m.f) - Y0);
+    const oc = document.createElement('canvas'); oc.width = W; oc.height = H;
+    const o = oc.getContext('2d');
+    o.setTransform(m.a, 0, 0, m.d, m.e - X0, m.f - Y0);
+    drawImageHQ(o, im, dx, dy, dw, dh);
+    o.globalCompositeOperation = ({ color: 'color', soft: 'soft-light', overlay: 'overlay', multiply: 'multiply', screen: 'screen' })[ex.mode || 'soft'] || 'soft-light';
+    o.globalAlpha = Math.min(1, Math.max(0, +tint.amount));
+    o.fillStyle = tint.color;
+    o.fillRect(x - 1, y - 1, w + 2, h + 2);
+    o.globalAlpha = 1;
+    o.globalCompositeOperation = 'destination-in';
+    drawImageHQ(o, im, dx, dy, dw, dh);
+    g.save();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.drawImage(oc, X0, Y0);
+    g.restore();
   }
   function drawBoxText(ctx, r, val, x, y, w, h, s) {
     const t = r.text, pad = (+t.pad || 0) * s;

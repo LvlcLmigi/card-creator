@@ -68,7 +68,7 @@ function syncView() {
   L.regions = regs;
 }
 const LAYOUT_WORDS = { x: 'position', y: 'position', w: 'size', h: 'size', shape: 'shape', radius: 'corners', fill: 'fill', fillA: 'fill', stroke: 'border', strokeW: 'border', hidden: 'hidden', hideEmpty: 'hide-when-blank',
-  'text.content': 'text', 'text.sample': 'sample', 'text.def': 'default', 'text.font': 'font', 'text.size': 'text size', 'text.color': 'text colour', 'text.bold': 'bold', 'text.italic': 'italic', 'text.align': 'alignment', 'text.valign': 'alignment', 'text.lh': 'line spacing', 'text.pad': 'padding', 'text.fit': 'shrink to fit', 'text.min': 'shrink to fit', 'text.paraGap': 'spacing', 'text.effect': 'text effect', 'text.effectColor': 'text effect', 'text.effectSize': 'text effect', 'image.ref': 'picture', 'image.fit': 'picture fit', 'image.align': 'picture position', 'image.valign': 'picture position', fade: 'fade', blur: 'frosted glass' };
+  'text.content': 'text', 'text.sample': 'sample', 'text.def': 'default', 'text.font': 'font', 'text.size': 'text size', 'text.color': 'text colour', 'text.bold': 'bold', 'text.italic': 'italic', 'text.align': 'alignment', 'text.valign': 'alignment', 'text.lh': 'line spacing', 'text.pad': 'padding', 'text.fit': 'shrink to fit', 'text.min': 'shrink to fit', 'text.paraGap': 'spacing', 'text.effect': 'text effect', 'text.effectColor': 'text effect', 'text.effectSize': 'text effect', 'image.ref': 'picture', 'image.fit': 'picture fit', 'image.align': 'picture position', 'image.valign': 'picture position', tintable: 'tinting', tintMode: 'tint style', movable: 'moving', fade: 'fade', blur: 'frosted glass' };
 const diffWords = (d) => [...new Set(Object.entries(d).flatMap(([k, v]) => ((k === 'text' || k === 'image') ? Object.keys(v).map((kk) => LAYOUT_WORDS[k + '.' + kk] || kk) : [LAYOUT_WORDS[k] || k])))];
 const region = () => { const t = tpl(); return t && t.regions.find((r) => r.id === S.sel); };
 const cardsOf = (t) => S.cards.filter((c) => c.templateId === (t && t.id));
@@ -841,9 +841,17 @@ ov.addEventListener('pointerdown', (e) => {
   const t = tpl(); if (!t || e.button !== 0) return;
   const p = mm(e);
   if (S.mode === 'cards') {
-    const box = e.target.closest('.box'); if (!box) return;
-    const r = t.regions.find((x) => x.id === box.dataset.id);
+    const c = card(), box = e.target.closest('.box');
+    const r = box && t.regions.find((x) => x.id === box.dataset.id);
     e.preventDefault();
+    const mv = movableAt(c, p);
+    if (mv) {
+      ov.setPointerCapture(e.pointerId);
+      const pv = c.values['@pos:' + mv.key] || {};
+      drag = { type: 'pic', key: mv.key, start: p, orig: { x: +pv.x || 0, y: +pv.y || 0, s: +pv.s || 1 }, moved: false, focusKey: r && r.key };
+      ov.style.cursor = 'grabbing';
+      return;
+    }
     if (r) requestAnimationFrame(() => focusField(r.key));
     return;
   }
@@ -865,7 +873,16 @@ ov.addEventListener('pointerdown', (e) => {
   }
 });
 ov.addEventListener('pointermove', (e) => {
-  if (!drag) return;
+  if (!drag) { if (S.mode === 'cards') ov.style.cursor = movableAt(card(), mm(e)) ? 'grab' : ''; return; }
+  if (drag.type === 'pic') {
+    const p = mm(e), c = card(); if (!c) return;
+    const dx = p.x - drag.start.x, dy = p.y - drag.start.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 0.6) return;
+    drag.moved = true;
+    c.values['@pos:' + drag.key] = { x: round(drag.orig.x + dx, 2), y: round(drag.orig.y + dy, 2), s: drag.orig.s };
+    requestRender();
+    return;
+  }
   const t = tpl(), p = mm(e), z = ppm();
   const thr = 6 / z;
   clearGuides();
@@ -927,6 +944,12 @@ const endDrag = (e) => {
   if (!drag) return;
   const t = tpl(), d = drag; drag = null;
   clearGuides();
+  if (d.type === 'pic') {
+    ov.style.cursor = '';
+    if (d.moved && card()) { saveCard(card()); thumbsDirty(); syncPosRow(d.key); }
+    else if (d.focusKey) requestAnimationFrame(() => focusField(d.focusKey));
+    return;
+  }
   if (d.type === 'draw') {
     let x = Math.min(d.x0, d.x1), y = Math.min(d.y0, d.y1), w = Math.abs(d.x1 - d.x0), h = Math.abs(d.y1 - d.y0);
     if (w < 2 || h < 2) { // a click: make a sensibly sized box there
@@ -1016,8 +1039,20 @@ function renderZoomBar() {
   if (ps) ps.onchange = () => { S.previewCard = ps.value; requestRender(); };
   requestRender();
 }
+let wheelSave = 0;
 stage.addEventListener('wheel', (e) => {
-  if (!(e.ctrlKey || e.metaKey) || !tpl()) return;
+  if (!tpl()) return;
+  if (!(e.ctrlKey || e.metaKey)) {
+    // over a movable picture in Cards mode, the wheel resizes it
+    const c = S.mode === 'cards' ? card() : null, mv = c && movableAt(c, mm(e));
+    if (!mv) return;
+    e.preventDefault();
+    const k = '@pos:' + mv.key, pv = c.values[k] || {};
+    c.values[k] = { x: +pv.x || 0, y: +pv.y || 0, s: round(clamp((+pv.s || 1) * (e.deltaY < 0 ? 1.05 : 1 / 1.05), 0.3, 3), 3) };
+    requestRender(); syncPosRow(mv.key);
+    clearTimeout(wheelSave); wheelSave = setTimeout(() => { saveCard(c); thumbsDirty(); }, 350);
+    return;
+  }
   e.preventDefault();
   S.zoom = clamp(ppm() * (e.deltaY < 0 ? 1.1 : 1 / 1.1), 1, 40); requestRender();
 }, { passive: false });
@@ -1169,6 +1204,12 @@ function renderRight() {
       : `<div class="fld"><label class="f">Default image <span class="muted">— optional</span></label>${imgFieldHTML('rImg', r.image.ref)}</div>
          <label class="check fld"><input type="checkbox" data-f="hideEmpty"${r.hideEmpty ? ' checked' : ''}> Hide the box when a card has no image</label>`}
     <div class="fld"><label class="f">Fit</label>${segHTML('image.fit', [['cover', 'Fill'], ['contain', 'Fit inside'], ['stretch', 'Stretch']], r.image.fit)}</div>
+    <div class="fld cardopts"><label class="f">In Cards mode</label>
+      <label class="check"><input type="checkbox" data-f="tintable" data-rerender${r.tintable ? ' checked' : ''}> Each card can tint this picture</label>
+      ${r.tintable ? `<div class="sub-fld"><label class="f">Tint style</label>${segHTML('tintMode', [['soft', 'Soft', 'A gentle wash that keeps the picture’s own tones'], ['color', 'Colour', 'Recolours it fully, keeping light and shadow'], ['overlay', 'Rich', 'Deeper, more saturated'], ['multiply', 'Dark', 'Darkens towards the colour'], ['screen', 'Light', 'Lightens towards the colour']], r.tintMode || 'soft')}</div>` : ''}
+      <label class="check"><input type="checkbox" data-f="movable" data-rerender${r.movable ? ' checked' : ''}> Each card can move and resize this picture</label>
+      ${r.tintable || r.movable ? `<p class="hint">${r.movable ? 'On a card, drag the picture to move it and scroll over it to resize. ' : ''}${r.tintable ? 'Pick each card’s tint in its form.' : ''}</p>` : ''}
+    </div>
     ${r.image.fit !== 'stretch' ? `<div class="fld"><div><label class="f">Across</label>${segHTML('image.align', [['left', 'Left'], ['center', 'Centre'], ['right', 'Right']], r.image.align || 'center')}</div>
       <div style="margin-top:10px"><label class="f">Up and down</label>${segHTML('image.valign', [['top', 'Top'], ['middle', 'Middle'], ['bottom', 'Bottom']], r.image.valign || 'middle')}</div></div>
     <p class="hint">${r.image.fit === 'contain' ? 'Where the whole picture sits in the box. For a cut-out character, Bottom keeps their feet on the ground.' : 'Which part of the picture stays in view when it’s cropped.'}</p>` : ''}
@@ -1198,6 +1239,7 @@ function renderRight() {
   </div>`;
   bindInspector(R, r);
   bindRT(R);
+  $$('[data-rerender]', R).forEach((el) => el.addEventListener('change', () => setTimeout(renderRight, 0)));
   if (lay) for (const id of ['rDup', 'rDel', 'rFwd', 'rBack']) { const b = $('#' + id); if (b) { b.disabled = true; b.title = 'Switch to Base to add, delete or reorder boxes'; } }
   $('#rDup').onclick = duplicateRegion;
   $('#rDel').onclick = deleteRegion;
@@ -1453,10 +1495,12 @@ function renderCardForm() {
     ${layoutsOf(t).length ? `<div class="fld"><label class="f" for="cLayout">Layout</label><select id="cLayout"><option value="">Base</option>${layoutsOf(t).map((l) => `<option value="${l.id}"${c.layout === l.id ? ' selected' : ''}>${esc(l.name)}</option>`).join('')}</select></div>` : ''}
     ${fr.length ? '' : '<p class="hint">This template has nothing that changes per card. In Design, set a box to “Changes per card”.</p>'}
     ${fr.map((r) => r.kind === 'image'
-      ? `<div class="fld" data-key="${esc(r.key)}"><label class="f">${esc(r.label)}${hiddenHere(c, r)}</label>${imgFieldHTML('img_' + r.id, c.values[r.key])}</div>`
+      ? `<div class="fld" data-key="${esc(r.key)}"><label class="f">${esc(r.label)}${hiddenHere(c, r)}</label>${imgFieldHTML('img_' + r.id, c.values[r.key])}${picExtrasHTML(c, r)}</div>`
       : `<div class="fld" data-key="${esc(r.key)}"><label class="f" for="fld_${r.id}">${esc(r.label)}${hiddenHere(c, r)}${r.text.def ? ` <span class="muted">— blank uses “${esc(r.text.def)}”</span>` : ''}</label>
          ${rtEditor('fld_' + r.id, '', typeof c.values[r.key] === 'string' ? c.values[r.key] : '', Math.min(8, Math.max(1, Math.round(r.h / 6))), r.text.sample || '')}<div class="ovnote" hidden></div></div>`).join('')}
+    ${t.regions.filter((r) => r.kind === 'image' && r.source !== 'field' && (r.tintable || r.movable)).map((r) => `<div class="fld" data-key="${esc(r.key)}"><label class="f">${esc(r.label)}</label>${picExtrasHTML(c, r)}</div>`).join('')}
   </div>`;
+  bindPicExtras($('#right'), c);
   $('#cDup').onclick = duplicateCard;
   $('#cDel').onclick = deleteCard;
   const ct = $('#cTpl');
@@ -1488,6 +1532,67 @@ function renderCardForm() {
     }
   }
   bindRT(R);
+}
+// Per-card picture extras: a tint (@tint:key) and a position/zoom (@pos:key), kept with the card's values
+function picExtrasHTML(c, r) {
+  let h = '';
+  if (r.tintable) {
+    const tv = c.values['@tint:' + r.key] || {};
+    h += `<div class="pxrow" data-tint="${esc(r.key)}"><label class="f">Tint</label>
+      <div class="row"><input type="color" list="cfSwatches" data-tc value="${esc(tv.color || '#6b5aa8')}" title="Tint colour">
+      <div class="rng" style="flex:1"><input type="range" data-ta min="0" max="1" step="0.05" value="${+tv.amount || 0}" aria-label="Tint strength"><span class="rv">${+tv.amount ? pct(tv.amount) : 'Off'}</span></div></div></div>`;
+  }
+  if (r.movable) {
+    const pv = c.values['@pos:' + r.key] || {};
+    const moved = (+pv.x || 0) || (+pv.y || 0) || (pv.s && +pv.s !== 1);
+    h += `<div class="pxrow" data-pos="${esc(r.key)}"><label class="f">Size <span class="muted">— drag the picture on the card to move it</span></label>
+      <div class="row"><div class="rng" style="flex:1"><input type="range" data-ps min="0.3" max="3" step="0.01" value="${+pv.s || 1}" aria-label="Picture size"><span class="rv">${pct(+pv.s || 1)}</span></div>
+      <button type="button" class="btn small" data-preset${moved ? '' : ' disabled'}>Reset</button></div></div>`;
+  }
+  return h;
+}
+function bindPicExtras(root, c) {
+  $$('[data-tint]', root).forEach((row) => {
+    const k = '@tint:' + row.dataset.tint, col = $('[data-tc]', row), am = $('[data-ta]', row), out = $('.rv', row);
+    const apply = (save) => {
+      const v = +am.value;
+      if (v > 0) c.values[k] = { color: col.value, amount: v }; else delete c.values[k];
+      out.textContent = v ? pct(v) : 'Off';
+      requestRender();
+      if (save) { saveCard(c); thumbsDirty(); }
+    };
+    col.addEventListener('input', () => { if (!+am.value) am.value = 0.5; apply(false); });
+    col.addEventListener('change', () => apply(true));
+    am.addEventListener('input', () => apply(false));
+    am.addEventListener('change', () => apply(true));
+  });
+  $$('[data-pos]', root).forEach((row) => {
+    const k = '@pos:' + row.dataset.pos, ps = $('[data-ps]', row), out = $('.rv', row), rs = $('[data-preset]', row);
+    ps.addEventListener('input', () => {
+      const pv = c.values[k] || {};
+      c.values[k] = { x: +pv.x || 0, y: +pv.y || 0, s: +ps.value };
+      out.textContent = pct(ps.value); rs.disabled = false; requestRender();
+    });
+    ps.addEventListener('change', () => { saveCard(c); thumbsDirty(); });
+    rs.addEventListener('click', () => { delete c.values[k]; ps.value = 1; out.textContent = '100%'; rs.disabled = true; saveCard(c); requestRender(); thumbsDirty(); });
+  });
+}
+function syncPosRow(key) {
+  const row = $(`#right [data-pos="${CSS.escape(key)}"]`), c = card(); if (!row || !c) return;
+  const pv = c.values['@pos:' + key] || {};
+  $('[data-ps]', row).value = +pv.s || 1; $('.rv', row).textContent = pct(+pv.s || 1); $('[data-preset]', row).disabled = false;
+}
+// the topmost movable picture under a point on this card
+function movableAt(c, p) {
+  if (!c) return null;
+  const tc = tplFor(c);
+  for (const r of [...tc.regions].reverse()) {
+    if (r.kind !== 'image' || !r.movable || r.hidden) continue;
+    if (p.x < r.x || p.x > r.x + r.w || p.y < r.y || p.y > r.y + r.h) continue;
+    if (CF.isEmpty(CF.regionValue(r, c.values, false))) continue;
+    return r;
+  }
+  return null;
 }
 function hiddenHere(c, r) {
   if (!c.layout) return '';

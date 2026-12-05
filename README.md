@@ -35,6 +35,14 @@ pass behind it. Every layout shares one background, a dark grey gradient with an
 
 Text boxes can have a **shadow**, **outline** or **glow** (Text style → Effect).
 
+## Tint and move pictures per card
+
+On an image box, Design → *In Cards mode* has two options. **Each card can tint this
+picture** adds a Tint colour and strength to every card's form (the template picks the tint
+style: Soft, Colour, Rich, Dark or Light). **Each card can move and resize this picture**
+lets you drag the picture on the card and scroll over it to resize, with a Size slider and
+Reset in the form. Full Art v3 has both: the background tints, the character moves.
+
 ## Where things are saved
 
 Everything you make is saved in your own browser (IndexedDB), pictures included.
