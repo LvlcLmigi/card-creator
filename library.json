@@ -2426,7 +2426,7 @@
      "image": {
       "fit": "cover",
       "ref": {
-       "url": "images/backgrounds/bg-shimmer.jpg"
+       "url": "images/backgrounds/bg-shimmer-dark.jpg"
       }
      },
      "key": "background",
