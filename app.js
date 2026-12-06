@@ -582,6 +582,13 @@ $('#tplBtn').onclick = (e) => {
     items.push('-', { head: 'From the site’s library' });
     extra.forEach((x) => items.push({ label: 'Add “' + x.name + '”', hint: [((siteLibrary.cards || []).filter((c) => c.templateId === x.id).length || '') && `${(siteLibrary.cards || []).filter((c) => c.templateId === x.id).length} cards`, (x.layouts || []).length && `${x.layouts.length} layouts`].filter(Boolean).join(', '), action: () => addLibraryTemplate(x) }));
   }
+  // templates this browser got from the site, where the site now has a newer design (and it hasn't been edited here since)
+  const newer = ((siteLibrary && siteLibrary.templates) || []).map((x) => [x, S.templates.find((y) => y.id === x.id)])
+    .filter(([x, y]) => y && x.updated && x.updated > (y.updated || 0));
+  if (newer.length) {
+    items.push('-', { head: 'Newer on the site' });
+    newer.forEach(([x, y]) => items.push({ label: 'Update “' + y.name + '”', hint: 'keeps its cards', action: () => updateLibraryTemplate(x, y) }));
+  }
   items.push('-', { label: 'New template…', action: newTemplateDialog });
   if (tpl()) {
     items.push({ label: 'Duplicate this template', action: duplicateTemplate });
@@ -600,6 +607,14 @@ function addLibraryTemplate(x) {
   extra.forEach((c) => { S.cards.push(c); saveCard(c); });
   openTemplate(t.id);
   toast(extra.length ? `Added “${t.name}” with ${extra.length} cards` : `Added “${t.name}”. To move a card onto it, use the Template menu on the card.`);
+}
+function updateLibraryTemplate(x, old) {
+  const t = clone(x); t.updated = Date.now();
+  S.templates = S.templates.map((y) => (y === old ? t : y)); saveTpl(t);
+  openTemplate(t.id);
+  toast(`Updated “${t.name}” to the site’s version`, () => {
+    S.templates = S.templates.map((y) => (y === t ? old : y)); saveTpl(old); openTemplate(old.id);
+  });
 }
 function openTemplate(id) {
   commit(true);

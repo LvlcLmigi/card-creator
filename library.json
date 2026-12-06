@@ -3581,51 +3581,50 @@
       "effectColor": "#000000",
       "effectSize": 0.35
      },
-     "w": 34,
+     "w": 41,
      "x": 5,
      "y": 2.5
     },
     {
-     "fill": "",
+     "fill": "#1b1b1b",
      "fillA": 1,
-     "h": 8,
+     "h": 7,
      "hidden": false,
      "hideEmpty": true,
-     "id": "armcost",
+     "id": "armpoints",
      "image": {
       "fit": "cover",
       "ref": null
      },
-     "key": "cost",
+     "key": "points",
      "keyAuto": true,
      "kind": "text",
-     "label": "Cost",
-     "radius": 1.5,
-     "shape": "rect",
+     "label": "Points",
+     "radius": 1.2,
+     "shape": "round",
      "source": "field",
-     "stroke": "",
-     "strokeW": 0.3,
+     "stroke": "#4a4f58",
+     "strokeW": 0.4,
      "text": {
-      "align": "right",
-      "bold": false,
-      "color": "#161616",
+      "align": "center",
+      "bold": true,
+      "color": "#ffffff",
       "content": "Text",
       "def": "",
       "fit": true,
-      "font": "Roboto",
+      "font": "Barlow Condensed",
       "italic": false,
       "lh": 1.15,
-      "min": 8,
-      "pad": 0,
+      "min": 5,
+      "pad": 0.5,
       "paraGap": 0,
-      "sample": "{Power}{Power}",
-      "size": 14,
-      "valign": "middle",
-      "effect": "none"
+      "sample": "15",
+      "size": 13,
+      "valign": "middle"
      },
-     "w": 18,
-     "x": 40,
-     "y": 3.6
+     "w": 11,
+     "x": 47,
+     "y": 5
     }
    ],
    "layouts": [
@@ -3701,7 +3700,7 @@
     "to": 0.42
    },
    "created": 1796600000000,
-   "updated": 1796600000000
+   "updated": 1796572900000
   },
   {
    "id": "suittpl1",
@@ -4271,51 +4270,50 @@
       "effectColor": "#000000",
       "effectSize": 0.35
      },
-     "w": 34,
+     "w": 41,
      "x": 5,
      "y": 2.5
     },
     {
-     "fill": "",
+     "fill": "#1b1b1b",
      "fillA": 1,
-     "h": 8,
+     "h": 7,
      "hidden": false,
      "hideEmpty": true,
-     "id": "suitcost",
+     "id": "suitpoints",
      "image": {
       "fit": "cover",
       "ref": null
      },
-     "key": "cost",
+     "key": "points",
      "keyAuto": true,
      "kind": "text",
-     "label": "Cost",
-     "radius": 1.5,
-     "shape": "rect",
+     "label": "Points",
+     "radius": 1.2,
+     "shape": "round",
      "source": "field",
-     "stroke": "",
-     "strokeW": 0.3,
+     "stroke": "#4a4f58",
+     "strokeW": 0.4,
      "text": {
-      "align": "right",
-      "bold": false,
-      "color": "#161616",
+      "align": "center",
+      "bold": true,
+      "color": "#ffffff",
       "content": "Text",
       "def": "",
       "fit": true,
-      "font": "Roboto",
+      "font": "Barlow Condensed",
       "italic": false,
       "lh": 1.15,
-      "min": 8,
-      "pad": 0,
+      "min": 5,
+      "pad": 0.5,
       "paraGap": 0,
-      "sample": "{Power}{Power}",
-      "size": 14,
-      "valign": "middle",
-      "effect": "none"
+      "sample": "10",
+      "size": 13,
+      "valign": "middle"
      },
-     "w": 18,
-     "x": 40,
-     "y": 3.6
+     "w": 11,
+     "x": 47,
+     "y": 5
     }
    ],
    "layouts": [
@@ -4391,7 +4389,7 @@
     "to": 0.42
    },
    "created": 1796600000000,
-   "updated": 1796600000000
+   "updated": 1796572900000
   },
   {
    "id": "transformtpl1",
@@ -4961,51 +4959,50 @@
       "effectColor": "#000000",
       "effectSize": 0.35
      },
-     "w": 34,
+     "w": 41,
      "x": 5,
      "y": 2.5
     },
     {
-     "fill": "",
+     "fill": "#1b1b1b",
      "fillA": 1,
-     "h": 8,
+     "h": 7,
      "hidden": false,
      "hideEmpty": true,
-     "id": "trfcost",
+     "id": "trfpoints",
      "image": {
       "fit": "cover",
       "ref": null
      },
-     "key": "cost",
+     "key": "points",
      "keyAuto": true,
      "kind": "text",
-     "label": "Cost",
-     "radius": 1.5,
-     "shape": "rect",
+     "label": "Points",
+     "radius": 1.2,
+     "shape": "round",
      "source": "field",
-     "stroke": "",
-     "strokeW": 0.3,
+     "stroke": "#4a4f58",
+     "strokeW": 0.4,
      "text": {
-      "align": "right",
-      "bold": false,
-      "color": "#161616",
+      "align": "center",
+      "bold": true,
+      "color": "#ffffff",
       "content": "Text",
       "def": "",
       "fit": true,
-      "font": "Roboto",
+      "font": "Barlow Condensed",
       "italic": false,
       "lh": 1.15,
-      "min": 8,
-      "pad": 0,
+      "min": 5,
+      "pad": 0.5,
       "paraGap": 0,
-      "sample": "{Power}{Power}",
-      "size": 14,
-      "valign": "middle",
-      "effect": "none"
+      "sample": "40",
+      "size": 13,
+      "valign": "middle"
      },
-     "w": 18,
-     "x": 40,
-     "y": 3.6
+     "w": 11,
+     "x": 47,
+     "y": 5
     }
    ],
    "layouts": [
@@ -5081,7 +5078,7 @@
     "to": 0.42
    },
    "created": 1796600000000,
-   "updated": 1796600000000
+   "updated": 1796572900000
   },
   {
    "id": "eventtpl1",
@@ -5607,7 +5604,7 @@
     "to": 0.42
    },
    "created": 1796600000000,
-   "updated": 1796600000000
+   "updated": 1796560000000
   },
   {
    "id": "objectivetpl1",
@@ -6132,7 +6129,7 @@
     "to": 0.34
    },
    "created": 1796600000000,
-   "updated": 1796600000000
+   "updated": 1796560000000
   },
   {
    "id": "teamtpl1",
@@ -6657,7 +6654,7 @@
     "to": 0.34
    },
    "created": 1796600000000,
-   "updated": 1796600000000
+   "updated": 1796560000000
   },
   {
    "id": "locationtpl1",
@@ -7182,7 +7179,7 @@
     "to": 0.34
    },
    "created": 1796600000000,
-   "updated": 1796600000000
+   "updated": 1796560000000
   }
  ],
  "cards": [
