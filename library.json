@@ -3007,7 +3007,4182 @@
       }
      }
     }
-   ]
+   ],
+   "blend": {
+    "from": 0.12,
+    "to": 0.42
+   }
+  },
+  {
+   "id": "armamenttpl1",
+   "name": "Armament",
+   "w": 63,
+   "h": 88,
+   "radius": 3,
+   "bg": "#15161a",
+   "grid": 1,
+   "regions": [
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 83,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "armframe",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "frame",
+     "keyAuto": true,
+     "kind": "shape",
+     "label": "Frame",
+     "radius": 2,
+     "shape": "round",
+     "source": "fixed",
+     "stroke": "#4a4f58",
+     "strokeW": 0.8,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 58,
+     "x": 2.5,
+     "y": 2.5
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 66.5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "armbg",
+     "image": {
+      "fit": "cover",
+      "ref": {
+       "url": "images/backgrounds/bg-shimmer-dark.jpg"
+      }
+     },
+     "key": "background",
+     "keyAuto": true,
+     "kind": "image",
+     "label": "Background",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "#000000",
+     "strokeW": 0.4,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 53,
+     "x": 5,
+     "y": 13.5,
+     "tintable": true,
+     "tintMode": "soft"
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 75,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "armart",
+     "image": {
+      "fit": "contain",
+      "ref": null,
+      "align": "center",
+      "valign": "bottom"
+     },
+     "key": "art",
+     "keyAuto": true,
+     "kind": "image",
+     "label": "Art",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 56,
+     "x": 3.5,
+     "y": 5,
+     "movable": true
+    },
+    {
+     "fill": "#0b0d12",
+     "fillA": 0.8,
+     "h": 32.5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "armpanel",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "rules_panel",
+     "keyAuto": true,
+     "kind": "shape",
+     "label": "Rules panel",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "**Action** {Soul}{Soul} — At the start of your turn, heal 6 damage from Wolverine.\n\n> The best there is at what he does.",
+      "size": 8.5,
+      "valign": "top"
+     },
+     "w": 53,
+     "x": 5,
+     "y": 47.5,
+     "blur": 1.0,
+     "fade": {
+      "type": "up",
+      "to": 0,
+      "start": 0.615,
+      "end": 1
+     }
+    },
+    {
+     "fill": "#1b1b1b",
+     "fillA": 0.8,
+     "h": 5.5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "armtype",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "type",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Type",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1.2,
+      "paraGap": 0,
+      "sample": "Armament {-} Weapon",
+      "size": 9,
+      "valign": "middle",
+      "effect": "shadow",
+      "effectColor": "#000000",
+      "effectSize": 0.3
+     },
+     "w": 53,
+     "x": 5,
+     "y": 51.5,
+     "fade": {
+      "type": "right",
+      "to": 0,
+      "start": 0.45,
+      "end": 1
+     }
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 21.6,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "armrules",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "rules",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Rules",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#f4f4f4",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1.4,
+      "paraGap": 0,
+      "sample": "**Equip** to a character in your plan. It gets +2 Strength and +3 Health.\n\n**Action** {Power} {-} Deal 2 damage to an enemy character in action.",
+      "size": 8.5,
+      "valign": "top",
+      "effect": "shadow",
+      "effectColor": "#000000",
+      "effectSize": 0.35
+     },
+     "w": 53,
+     "x": 5,
+     "y": 58
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 3,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "armstrl",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "str_label",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "STR label",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#9aa0aa",
+      "content": "STR",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 6,
+      "valign": "middle"
+     },
+     "w": 7,
+     "x": 5.6,
+     "y": 81.4
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 4.6,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "armstr",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "strength",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Strength",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "+2",
+      "size": 12,
+      "valign": "middle"
+     },
+     "w": 10,
+     "x": 11.6,
+     "y": 80.4
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 3,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "armhpl",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "hp_label",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "HP label",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "right",
+      "bold": true,
+      "color": "#9aa0aa",
+      "content": "HP",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 6,
+      "valign": "middle"
+     },
+     "w": 8,
+     "x": 41,
+     "y": 81.4
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 4.6,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "armhp",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "health",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Health",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "right",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "+3",
+      "size": 12,
+      "valign": "middle"
+     },
+     "w": 8,
+     "x": 49.5,
+     "y": 80.4
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 3.6,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "armcode",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "code",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Code",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "center",
+      "bold": false,
+      "color": "#8a8f98",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "MBS-044",
+      "size": 5.5,
+      "valign": "middle"
+     },
+     "w": 19,
+     "x": 22,
+     "y": 80.9
+    },
+    {
+     "fill": "#0b0d12",
+     "fillA": 0.85,
+     "h": 4.2,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "armbadge",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "badge",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Type badge",
+     "radius": 1.2,
+     "shape": "round",
+     "source": "fixed",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "center",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "ARMAMENT",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0.6,
+      "paraGap": 0,
+      "sample": "MBS-044",
+      "size": 6.5,
+      "valign": "middle",
+      "effect": "none"
+     },
+     "w": 15.8,
+     "x": 6,
+     "y": 14.6
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 10,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "armname",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "name",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Name",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 8,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Mjolnir",
+      "size": 15,
+      "valign": "middle",
+      "effect": "outline",
+      "effectColor": "#000000",
+      "effectSize": 0.35
+     },
+     "w": 34,
+     "x": 5,
+     "y": 2.5
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 8,
+     "hidden": false,
+     "hideEmpty": true,
+     "id": "armcost",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "cost",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Cost",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "right",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 8,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "{Power}{Power}",
+      "size": 14,
+      "valign": "middle",
+      "effect": "none"
+     },
+     "w": 18,
+     "x": 40,
+     "y": 3.6
+    }
+   ],
+   "layouts": [
+    {
+     "id": "laymind",
+     "name": "Mind",
+     "tpl": {},
+     "regions": {
+      "armtype": {
+       "fill": "#9c7c4c",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "laypower",
+     "name": "Power",
+     "tpl": {},
+     "regions": {
+      "armtype": {
+       "fill": "#785380",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "layreality",
+     "name": "Reality",
+     "tpl": {},
+     "regions": {
+      "armtype": {
+       "fill": "#a3463b",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "laysoul",
+     "name": "Soul",
+     "tpl": {},
+     "regions": {
+      "armtype": {
+       "fill": "#b3633f",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "layspace",
+     "name": "Space",
+     "tpl": {},
+     "regions": {
+      "armtype": {
+       "fill": "#477694",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "laytime",
+     "name": "Time",
+     "tpl": {},
+     "regions": {
+      "armtype": {
+       "fill": "#4d8261",
+       "fillA": 0.9
+      }
+     }
+    }
+   ],
+   "blend": {
+    "from": 0.12,
+    "to": 0.42
+   },
+   "created": 1796600000000,
+   "updated": 1796600000000
+  },
+  {
+   "id": "suittpl1",
+   "name": "Suit",
+   "w": 63,
+   "h": 88,
+   "radius": 3,
+   "bg": "#15161a",
+   "grid": 1,
+   "regions": [
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 83,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "suitframe",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "frame",
+     "keyAuto": true,
+     "kind": "shape",
+     "label": "Frame",
+     "radius": 2,
+     "shape": "round",
+     "source": "fixed",
+     "stroke": "#4a4f58",
+     "strokeW": 0.8,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 58,
+     "x": 2.5,
+     "y": 2.5
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 66.5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "suitbg",
+     "image": {
+      "fit": "cover",
+      "ref": {
+       "url": "images/backgrounds/bg-shimmer-dark.jpg"
+      }
+     },
+     "key": "background",
+     "keyAuto": true,
+     "kind": "image",
+     "label": "Background",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "#000000",
+     "strokeW": 0.4,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 53,
+     "x": 5,
+     "y": 13.5,
+     "tintable": true,
+     "tintMode": "soft"
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 75,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "suitart",
+     "image": {
+      "fit": "contain",
+      "ref": null,
+      "align": "center",
+      "valign": "bottom"
+     },
+     "key": "art",
+     "keyAuto": true,
+     "kind": "image",
+     "label": "Art",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 56,
+     "x": 3.5,
+     "y": 5,
+     "movable": true
+    },
+    {
+     "fill": "#0b0d12",
+     "fillA": 0.8,
+     "h": 32.5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "suitpanel",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "rules_panel",
+     "keyAuto": true,
+     "kind": "shape",
+     "label": "Rules panel",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "**Action** {Soul}{Soul} — At the start of your turn, heal 6 damage from Wolverine.\n\n> The best there is at what he does.",
+      "size": 8.5,
+      "valign": "top"
+     },
+     "w": 53,
+     "x": 5,
+     "y": 47.5,
+     "blur": 1.0,
+     "fade": {
+      "type": "up",
+      "to": 0,
+      "start": 0.615,
+      "end": 1
+     }
+    },
+    {
+     "fill": "#1b1b1b",
+     "fillA": 0.8,
+     "h": 5.5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "suittype",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "type",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Type",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1.2,
+      "paraGap": 0,
+      "sample": "Suit {-} Tech",
+      "size": 9,
+      "valign": "middle",
+      "effect": "shadow",
+      "effectColor": "#000000",
+      "effectSize": 0.3
+     },
+     "w": 53,
+     "x": 5,
+     "y": 51.5,
+     "fade": {
+      "type": "right",
+      "to": 0,
+      "start": 0.45,
+      "end": 1
+     }
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 21.6,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "suitrules",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "rules",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Rules",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#f4f4f4",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1.4,
+      "paraGap": 0,
+      "sample": "**Equip** to a character. It gets +1 Strength and +4 Health.\n\n**Plan** When this character is defeated, return this suit to your hand.",
+      "size": 8.5,
+      "valign": "top",
+      "effect": "shadow",
+      "effectColor": "#000000",
+      "effectSize": 0.35
+     },
+     "w": 53,
+     "x": 5,
+     "y": 58
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 3,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "suitstrl",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "str_label",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "STR label",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#9aa0aa",
+      "content": "STR",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 6,
+      "valign": "middle"
+     },
+     "w": 7,
+     "x": 5.6,
+     "y": 81.4
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 4.6,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "suitstr",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "strength",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Strength",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "+1",
+      "size": 12,
+      "valign": "middle"
+     },
+     "w": 10,
+     "x": 11.6,
+     "y": 80.4
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 3,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "suithpl",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "hp_label",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "HP label",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "right",
+      "bold": true,
+      "color": "#9aa0aa",
+      "content": "HP",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 6,
+      "valign": "middle"
+     },
+     "w": 8,
+     "x": 41,
+     "y": 81.4
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 4.6,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "suithp",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "health",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Health",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "right",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "+4",
+      "size": 12,
+      "valign": "middle"
+     },
+     "w": 8,
+     "x": 49.5,
+     "y": 80.4
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 3.6,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "suitcode",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "code",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Code",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "center",
+      "bold": false,
+      "color": "#8a8f98",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "MBS-044",
+      "size": 5.5,
+      "valign": "middle"
+     },
+     "w": 19,
+     "x": 22,
+     "y": 80.9
+    },
+    {
+     "fill": "#0b0d12",
+     "fillA": 0.85,
+     "h": 4.2,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "suitbadge",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "badge",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Type badge",
+     "radius": 1.2,
+     "shape": "round",
+     "source": "fixed",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "center",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "SUIT",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0.6,
+      "paraGap": 0,
+      "sample": "MBS-044",
+      "size": 6.5,
+      "valign": "middle",
+      "effect": "none"
+     },
+     "w": 10.0,
+     "x": 6,
+     "y": 14.6
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 10,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "suitname",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "name",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Name",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 8,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Iron Spider",
+      "size": 15,
+      "valign": "middle",
+      "effect": "outline",
+      "effectColor": "#000000",
+      "effectSize": 0.35
+     },
+     "w": 34,
+     "x": 5,
+     "y": 2.5
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 8,
+     "hidden": false,
+     "hideEmpty": true,
+     "id": "suitcost",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "cost",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Cost",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "right",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 8,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "{Power}{Power}",
+      "size": 14,
+      "valign": "middle",
+      "effect": "none"
+     },
+     "w": 18,
+     "x": 40,
+     "y": 3.6
+    }
+   ],
+   "layouts": [
+    {
+     "id": "laymind",
+     "name": "Mind",
+     "tpl": {},
+     "regions": {
+      "suittype": {
+       "fill": "#9c7c4c",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "laypower",
+     "name": "Power",
+     "tpl": {},
+     "regions": {
+      "suittype": {
+       "fill": "#785380",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "layreality",
+     "name": "Reality",
+     "tpl": {},
+     "regions": {
+      "suittype": {
+       "fill": "#a3463b",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "laysoul",
+     "name": "Soul",
+     "tpl": {},
+     "regions": {
+      "suittype": {
+       "fill": "#b3633f",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "layspace",
+     "name": "Space",
+     "tpl": {},
+     "regions": {
+      "suittype": {
+       "fill": "#477694",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "laytime",
+     "name": "Time",
+     "tpl": {},
+     "regions": {
+      "suittype": {
+       "fill": "#4d8261",
+       "fillA": 0.9
+      }
+     }
+    }
+   ],
+   "blend": {
+    "from": 0.12,
+    "to": 0.42
+   },
+   "created": 1796600000000,
+   "updated": 1796600000000
+  },
+  {
+   "id": "transformtpl1",
+   "name": "Transformation",
+   "w": 63,
+   "h": 88,
+   "radius": 3,
+   "bg": "#15161a",
+   "grid": 1,
+   "regions": [
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 83,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "trfframe",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "frame",
+     "keyAuto": true,
+     "kind": "shape",
+     "label": "Frame",
+     "radius": 2,
+     "shape": "round",
+     "source": "fixed",
+     "stroke": "#4a4f58",
+     "strokeW": 0.8,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 58,
+     "x": 2.5,
+     "y": 2.5
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 66.5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "trfbg",
+     "image": {
+      "fit": "cover",
+      "ref": {
+       "url": "images/backgrounds/bg-shimmer-dark.jpg"
+      }
+     },
+     "key": "background",
+     "keyAuto": true,
+     "kind": "image",
+     "label": "Background",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "#000000",
+     "strokeW": 0.4,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 53,
+     "x": 5,
+     "y": 13.5,
+     "tintable": true,
+     "tintMode": "soft"
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 75,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "trfart",
+     "image": {
+      "fit": "contain",
+      "ref": null,
+      "align": "center",
+      "valign": "bottom"
+     },
+     "key": "art",
+     "keyAuto": true,
+     "kind": "image",
+     "label": "Art",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 56,
+     "x": 3.5,
+     "y": 5,
+     "movable": true
+    },
+    {
+     "fill": "#0b0d12",
+     "fillA": 0.8,
+     "h": 32.5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "trfpanel",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "rules_panel",
+     "keyAuto": true,
+     "kind": "shape",
+     "label": "Rules panel",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "**Action** {Soul}{Soul} — At the start of your turn, heal 6 damage from Wolverine.\n\n> The best there is at what he does.",
+      "size": 8.5,
+      "valign": "top"
+     },
+     "w": 53,
+     "x": 5,
+     "y": 47.5,
+     "blur": 1.0,
+     "fade": {
+      "type": "up",
+      "to": 0,
+      "start": 0.615,
+      "end": 1
+     }
+    },
+    {
+     "fill": "#1b1b1b",
+     "fillA": 0.8,
+     "h": 5.5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "trftype",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "type",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Type",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1.2,
+      "paraGap": 0,
+      "sample": "Transformation {-} Cosmic",
+      "size": 9,
+      "valign": "middle",
+      "effect": "shadow",
+      "effectColor": "#000000",
+      "effectSize": 0.3
+     },
+     "w": 53,
+     "x": 5,
+     "y": 51.5,
+     "fade": {
+      "type": "right",
+      "to": 0,
+      "start": 0.45,
+      "end": 1
+     }
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 21.6,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "trfrules",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "rules",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Rules",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#f4f4f4",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1.4,
+      "paraGap": 0,
+      "sample": "**Transform** a character in action. Use these Strength and Health instead of theirs.\n\n**Action** {Soul}{Soul} {-} Defeat an enemy character with 3 Health or less.",
+      "size": 8.5,
+      "valign": "top",
+      "effect": "shadow",
+      "effectColor": "#000000",
+      "effectSize": 0.35
+     },
+     "w": 53,
+     "x": 5,
+     "y": 58
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 3,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "trfstrl",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "str_label",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "STR label",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#9aa0aa",
+      "content": "STR",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 6,
+      "valign": "middle"
+     },
+     "w": 7,
+     "x": 5.6,
+     "y": 81.4
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 4.6,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "trfstr",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "strength",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Strength",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "9",
+      "size": 12,
+      "valign": "middle"
+     },
+     "w": 10,
+     "x": 11.6,
+     "y": 80.4
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 3,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "trfhpl",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "hp_label",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "HP label",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "right",
+      "bold": true,
+      "color": "#9aa0aa",
+      "content": "HP",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 6,
+      "valign": "middle"
+     },
+     "w": 8,
+     "x": 41,
+     "y": 81.4
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 4.6,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "trfhp",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "health",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Health",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "right",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "14",
+      "size": 12,
+      "valign": "middle"
+     },
+     "w": 8,
+     "x": 49.5,
+     "y": 80.4
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 3.6,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "trfcode",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "code",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Code",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "center",
+      "bold": false,
+      "color": "#8a8f98",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "MBS-044",
+      "size": 5.5,
+      "valign": "middle"
+     },
+     "w": 19,
+     "x": 22,
+     "y": 80.9
+    },
+    {
+     "fill": "#0b0d12",
+     "fillA": 0.85,
+     "h": 4.2,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "trfbadge",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "badge",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Type badge",
+     "radius": 1.2,
+     "shape": "round",
+     "source": "fixed",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "center",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "TRANSFORMATION",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0.6,
+      "paraGap": 0,
+      "sample": "MBS-044",
+      "size": 6.5,
+      "valign": "middle",
+      "effect": "none"
+     },
+     "w": 24.5,
+     "x": 6,
+     "y": 14.6
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 10,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "trfname",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "name",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Name",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 8,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Dark Phoenix",
+      "size": 15,
+      "valign": "middle",
+      "effect": "outline",
+      "effectColor": "#000000",
+      "effectSize": 0.35
+     },
+     "w": 34,
+     "x": 5,
+     "y": 2.5
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 8,
+     "hidden": false,
+     "hideEmpty": true,
+     "id": "trfcost",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "cost",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Cost",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "right",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 8,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "{Power}{Power}",
+      "size": 14,
+      "valign": "middle",
+      "effect": "none"
+     },
+     "w": 18,
+     "x": 40,
+     "y": 3.6
+    }
+   ],
+   "layouts": [
+    {
+     "id": "laymind",
+     "name": "Mind",
+     "tpl": {},
+     "regions": {
+      "trftype": {
+       "fill": "#9c7c4c",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "laypower",
+     "name": "Power",
+     "tpl": {},
+     "regions": {
+      "trftype": {
+       "fill": "#785380",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "layreality",
+     "name": "Reality",
+     "tpl": {},
+     "regions": {
+      "trftype": {
+       "fill": "#a3463b",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "laysoul",
+     "name": "Soul",
+     "tpl": {},
+     "regions": {
+      "trftype": {
+       "fill": "#b3633f",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "layspace",
+     "name": "Space",
+     "tpl": {},
+     "regions": {
+      "trftype": {
+       "fill": "#477694",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "laytime",
+     "name": "Time",
+     "tpl": {},
+     "regions": {
+      "trftype": {
+       "fill": "#4d8261",
+       "fillA": 0.9
+      }
+     }
+    }
+   ],
+   "blend": {
+    "from": 0.12,
+    "to": 0.42
+   },
+   "created": 1796600000000,
+   "updated": 1796600000000
+  },
+  {
+   "id": "eventtpl1",
+   "name": "Event",
+   "w": 63,
+   "h": 88,
+   "radius": 3,
+   "bg": "#ffffff",
+   "grid": 1,
+   "regions": [
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 83,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "evtframe",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "frame",
+     "keyAuto": true,
+     "kind": "shape",
+     "label": "Frame",
+     "radius": 2,
+     "shape": "round",
+     "source": "fixed",
+     "stroke": "#1b1b1b",
+     "strokeW": 0.8,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 58,
+     "x": 2.5,
+     "y": 2.5
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 71.0,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "evtbg",
+     "image": {
+      "fit": "cover",
+      "ref": {
+       "url": "images/backgrounds/bg-shimmer-dark.jpg"
+      }
+     },
+     "key": "background",
+     "keyAuto": true,
+     "kind": "image",
+     "label": "Background",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "#1b1b1b",
+     "strokeW": 0.4,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 53,
+     "x": 5,
+     "y": 13.5,
+     "tintable": true,
+     "tintMode": "soft"
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 79.5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "evtart",
+     "image": {
+      "fit": "contain",
+      "ref": null,
+      "align": "center",
+      "valign": "bottom"
+     },
+     "key": "art",
+     "keyAuto": true,
+     "kind": "image",
+     "label": "Art",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 56,
+     "x": 3.5,
+     "y": 5,
+     "movable": true
+    },
+    {
+     "fill": "#0b0d12",
+     "fillA": 0.8,
+     "h": 46.5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "evtpanel",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "rules_panel",
+     "keyAuto": true,
+     "kind": "shape",
+     "label": "Rules panel",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "**Action** {Soul}{Soul} — At the start of your turn, heal 6 damage from Wolverine.\n\n> The best there is at what he does.",
+      "size": 8.5,
+      "valign": "top"
+     },
+     "w": 53,
+     "x": 5,
+     "y": 38,
+     "blur": 1.0,
+     "fade": {
+      "type": "up",
+      "to": 0,
+      "start": 0.71,
+      "end": 1
+     }
+    },
+    {
+     "fill": "#1b1b1b",
+     "fillA": 0.8,
+     "h": 5.5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "evttype",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "type",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Type",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1.2,
+      "paraGap": 0,
+      "sample": "Event {-} Cosmic",
+      "size": 9,
+      "valign": "middle",
+      "effect": "shadow",
+      "effectColor": "#000000",
+      "effectSize": 0.3
+     },
+     "w": 53,
+     "x": 5,
+     "y": 43,
+     "fade": {
+      "type": "right",
+      "to": 0,
+      "start": 0.45,
+      "end": 1
+     }
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 29.5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "evtrules",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "rules",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Rules",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#f4f4f4",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1.4,
+      "paraGap": 0,
+      "sample": "**Play** only if you control all six stones.\n\nDefeat half of the characters in action, chosen at random. Your characters can’t attack this turn.\n\n> Perfectly balanced, as all things should be.",
+      "size": 8.5,
+      "valign": "top",
+      "effect": "shadow",
+      "effectColor": "#000000",
+      "effectSize": 0.35
+     },
+     "w": 53,
+     "x": 5,
+     "y": 50
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 3.6,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "evtcode",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "code",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Code",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "center",
+      "bold": false,
+      "color": "#9aa0aa",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "MBS-044",
+      "size": 5.5,
+      "valign": "middle"
+     },
+     "w": 19,
+     "x": 22,
+     "y": 80.4
+    },
+    {
+     "fill": "#0b0d12",
+     "fillA": 0.85,
+     "h": 4.2,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "evtbadge",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "badge",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Type badge",
+     "radius": 1.2,
+     "shape": "round",
+     "source": "fixed",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "center",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "EVENT",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0.6,
+      "paraGap": 0,
+      "sample": "MBS-044",
+      "size": 6.5,
+      "valign": "middle",
+      "effect": "none"
+     },
+     "w": 11.45,
+     "x": 6,
+     "y": 14.6
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 10,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "evtname",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "name",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Name",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 8,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Snap",
+      "size": 15,
+      "valign": "middle",
+      "effect": "outline",
+      "effectColor": "#ffffff",
+      "effectSize": 0.35
+     },
+     "w": 34,
+     "x": 5,
+     "y": 2.5
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 8,
+     "hidden": false,
+     "hideEmpty": true,
+     "id": "evtcost",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "cost",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Cost",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "right",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 8,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "{Power}{Power}",
+      "size": 14,
+      "valign": "middle",
+      "effect": "none"
+     },
+     "w": 18,
+     "x": 40,
+     "y": 3.6
+    }
+   ],
+   "layouts": [
+    {
+     "id": "laymind",
+     "name": "Mind",
+     "tpl": {},
+     "regions": {
+      "evttype": {
+       "fill": "#9c7c4c",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "laypower",
+     "name": "Power",
+     "tpl": {},
+     "regions": {
+      "evttype": {
+       "fill": "#785380",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "layreality",
+     "name": "Reality",
+     "tpl": {},
+     "regions": {
+      "evttype": {
+       "fill": "#a3463b",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "laysoul",
+     "name": "Soul",
+     "tpl": {},
+     "regions": {
+      "evttype": {
+       "fill": "#b3633f",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "layspace",
+     "name": "Space",
+     "tpl": {},
+     "regions": {
+      "evttype": {
+       "fill": "#477694",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "laytime",
+     "name": "Time",
+     "tpl": {},
+     "regions": {
+      "evttype": {
+       "fill": "#4d8261",
+       "fillA": 0.9
+      }
+     }
+    }
+   ],
+   "blend": {
+    "from": 0.12,
+    "to": 0.42
+   },
+   "created": 1796600000000,
+   "updated": 1796600000000
+  },
+  {
+   "id": "objectivetpl1",
+   "name": "Objective",
+   "w": 88,
+   "h": 63,
+   "radius": 3,
+   "bg": "#ffffff",
+   "grid": 1,
+   "regions": [
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 58,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "objframe",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "frame",
+     "keyAuto": true,
+     "kind": "shape",
+     "label": "Frame",
+     "radius": 2,
+     "shape": "round",
+     "source": "fixed",
+     "stroke": "#1b1b1b",
+     "strokeW": 0.8,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 83,
+     "x": 2.5,
+     "y": 2.5
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 44,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "objbg",
+     "image": {
+      "fit": "cover",
+      "ref": {
+       "url": "images/backgrounds/bg-shimmer-dark.jpg"
+      }
+     },
+     "key": "background",
+     "keyAuto": true,
+     "kind": "image",
+     "label": "Background",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "#1b1b1b",
+     "strokeW": 0.4,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 78,
+     "x": 5,
+     "y": 12.5,
+     "tintable": true,
+     "tintMode": "soft"
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 42,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "objart",
+     "image": {
+      "fit": "contain",
+      "ref": null,
+      "align": "center",
+      "valign": "middle"
+     },
+     "key": "art",
+     "keyAuto": true,
+     "kind": "image",
+     "label": "Art",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 38,
+     "x": 44,
+     "y": 13.5,
+     "movable": true
+    },
+    {
+     "fill": "#0b0d12",
+     "fillA": 0.8,
+     "h": 44,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "objpanel",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "rules_panel",
+     "keyAuto": true,
+     "kind": "shape",
+     "label": "Rules panel",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "**Action** {Soul}{Soul} — At the start of your turn, heal 6 damage from Wolverine.\n\n> The best there is at what he does.",
+      "size": 8.5,
+      "valign": "top"
+     },
+     "w": 47,
+     "x": 5,
+     "y": 12.5,
+     "blur": 1.0,
+     "fade": {
+      "type": "right",
+      "to": 0,
+      "start": 0.58,
+      "end": 1
+     }
+    },
+    {
+     "fill": "#1b1b1b",
+     "fillA": 0.8,
+     "h": 5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "objtype",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "type",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Type",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1.2,
+      "paraGap": 0,
+      "sample": "Objective {-} Cosmic",
+      "size": 9,
+      "valign": "middle",
+      "effect": "shadow",
+      "effectColor": "#000000",
+      "effectSize": 0.3
+     },
+     "w": 47,
+     "x": 5,
+     "y": 14.6,
+     "fade": {
+      "type": "right",
+      "to": 0,
+      "start": 0.45,
+      "end": 1
+     }
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 35.6,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "objrules",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "rules",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Rules",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#f4f4f4",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1.4,
+      "paraGap": 0,
+      "sample": "**Score** at the end of your turn if you control the Space Stone and a character in the battlefield.\n\nThen draw a card.",
+      "size": 8,
+      "valign": "top",
+      "effect": "shadow",
+      "effectColor": "#000000",
+      "effectSize": 0.35
+     },
+     "w": 37,
+     "x": 5,
+     "y": 20.2
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 3,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "objtag",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "badge",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Type badge",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#6b675f",
+      "content": "OBJECTIVE",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "MBS-044",
+      "size": 6.5,
+      "valign": "middle",
+      "effect": "none"
+     },
+     "w": 28,
+     "x": 5.6,
+     "y": 56.7
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 3.2,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "objcode",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "code",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Code",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "center",
+      "bold": false,
+      "color": "#8a867e",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "MBS-044",
+      "size": 5.5,
+      "valign": "middle"
+     },
+     "w": 19,
+     "x": 34.5,
+     "y": 56.6
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 9.5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "objname",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "name",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Name",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 8,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Secure the Tesseract",
+      "size": 15,
+      "valign": "middle",
+      "effect": "outline",
+      "effectColor": "#ffffff",
+      "effectSize": 0.35
+     },
+     "w": 60,
+     "x": 5,
+     "y": 2.5
+    },
+    {
+     "fill": "#1b1b1b",
+     "fillA": 1,
+     "h": 7,
+     "hidden": false,
+     "hideEmpty": true,
+     "id": "objpoints",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "points",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Points",
+     "radius": 1.2,
+     "shape": "round",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "center",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0.5,
+      "paraGap": 0,
+      "sample": "3",
+      "size": 13,
+      "valign": "middle"
+     },
+     "w": 11,
+     "x": 72,
+     "y": 4.2
+    }
+   ],
+   "layouts": [
+    {
+     "id": "laymind",
+     "name": "Mind",
+     "tpl": {},
+     "regions": {
+      "objtype": {
+       "fill": "#9c7c4c",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "laypower",
+     "name": "Power",
+     "tpl": {},
+     "regions": {
+      "objtype": {
+       "fill": "#785380",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "layreality",
+     "name": "Reality",
+     "tpl": {},
+     "regions": {
+      "objtype": {
+       "fill": "#a3463b",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "laysoul",
+     "name": "Soul",
+     "tpl": {},
+     "regions": {
+      "objtype": {
+       "fill": "#b3633f",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "layspace",
+     "name": "Space",
+     "tpl": {},
+     "regions": {
+      "objtype": {
+       "fill": "#477694",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "laytime",
+     "name": "Time",
+     "tpl": {},
+     "regions": {
+      "objtype": {
+       "fill": "#4d8261",
+       "fillA": 0.9
+      }
+     }
+    }
+   ],
+   "blend": {
+    "from": 0.08,
+    "to": 0.34
+   },
+   "created": 1796600000000,
+   "updated": 1796600000000
+  },
+  {
+   "id": "teamtpl1",
+   "name": "Team",
+   "w": 88,
+   "h": 63,
+   "radius": 3,
+   "bg": "#ffffff",
+   "grid": 1,
+   "regions": [
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 58,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "teamframe",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "frame",
+     "keyAuto": true,
+     "kind": "shape",
+     "label": "Frame",
+     "radius": 2,
+     "shape": "round",
+     "source": "fixed",
+     "stroke": "#1b1b1b",
+     "strokeW": 0.8,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 83,
+     "x": 2.5,
+     "y": 2.5
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 44,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "teambg",
+     "image": {
+      "fit": "cover",
+      "ref": {
+       "url": "images/backgrounds/bg-shimmer-dark.jpg"
+      }
+     },
+     "key": "background",
+     "keyAuto": true,
+     "kind": "image",
+     "label": "Background",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "#1b1b1b",
+     "strokeW": 0.4,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 78,
+     "x": 5,
+     "y": 12.5,
+     "tintable": true,
+     "tintMode": "soft"
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 51.5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "teamart",
+     "image": {
+      "fit": "contain",
+      "ref": null,
+      "align": "right",
+      "valign": "bottom"
+     },
+     "key": "art",
+     "keyAuto": true,
+     "kind": "image",
+     "label": "Art",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 48,
+     "x": 38,
+     "y": 5,
+     "movable": true
+    },
+    {
+     "fill": "#0b0d12",
+     "fillA": 0.8,
+     "h": 44,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "teampanel",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "rules_panel",
+     "keyAuto": true,
+     "kind": "shape",
+     "label": "Rules panel",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "**Action** {Soul}{Soul} — At the start of your turn, heal 6 damage from Wolverine.\n\n> The best there is at what he does.",
+      "size": 8.5,
+      "valign": "top"
+     },
+     "w": 47,
+     "x": 5,
+     "y": 12.5,
+     "blur": 1.0,
+     "fade": {
+      "type": "right",
+      "to": 0,
+      "start": 0.58,
+      "end": 1
+     }
+    },
+    {
+     "fill": "#1b1b1b",
+     "fillA": 0.8,
+     "h": 5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "teamtype",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "type",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Type",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1.2,
+      "paraGap": 0,
+      "sample": "Team {-} Earth’s Mightiest",
+      "size": 9,
+      "valign": "middle",
+      "effect": "shadow",
+      "effectColor": "#000000",
+      "effectSize": 0.3
+     },
+     "w": 47,
+     "x": 5,
+     "y": 14.6,
+     "fade": {
+      "type": "right",
+      "to": 0,
+      "start": 0.45,
+      "end": 1
+     }
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 35.6,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "teamrules",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "rules",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Rules",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#f4f4f4",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1.4,
+      "paraGap": 0,
+      "sample": "**Team** Up to five characters with the Avenger trait.\n\n**Action** {Power} {-} Your characters in action get +1 Strength until end of turn.",
+      "size": 8,
+      "valign": "top",
+      "effect": "shadow",
+      "effectColor": "#000000",
+      "effectSize": 0.35
+     },
+     "w": 37,
+     "x": 5,
+     "y": 20.2
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 3,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "teamtag",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "badge",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Type badge",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#6b675f",
+      "content": "TEAM",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "MBS-044",
+      "size": 6.5,
+      "valign": "middle",
+      "effect": "none"
+     },
+     "w": 28,
+     "x": 5.6,
+     "y": 56.7
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 3.2,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "teamcode",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "code",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Code",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "center",
+      "bold": false,
+      "color": "#8a867e",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "MBS-044",
+      "size": 5.5,
+      "valign": "middle"
+     },
+     "w": 19,
+     "x": 34.5,
+     "y": 56.6
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 9.5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "teamname",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "name",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Name",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 8,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "The Avengers",
+      "size": 15,
+      "valign": "middle",
+      "effect": "outline",
+      "effectColor": "#ffffff",
+      "effectSize": 0.35
+     },
+     "w": 60,
+     "x": 5,
+     "y": 2.5
+    },
+    {
+     "fill": "#1b1b1b",
+     "fillA": 1,
+     "h": 7,
+     "hidden": false,
+     "hideEmpty": true,
+     "id": "teampoints",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "points",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Points",
+     "radius": 1.2,
+     "shape": "round",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "center",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0.5,
+      "paraGap": 0,
+      "sample": "",
+      "size": 13,
+      "valign": "middle"
+     },
+     "w": 11,
+     "x": 72,
+     "y": 4.2
+    }
+   ],
+   "layouts": [
+    {
+     "id": "laymind",
+     "name": "Mind",
+     "tpl": {},
+     "regions": {
+      "teamtype": {
+       "fill": "#9c7c4c",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "laypower",
+     "name": "Power",
+     "tpl": {},
+     "regions": {
+      "teamtype": {
+       "fill": "#785380",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "layreality",
+     "name": "Reality",
+     "tpl": {},
+     "regions": {
+      "teamtype": {
+       "fill": "#a3463b",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "laysoul",
+     "name": "Soul",
+     "tpl": {},
+     "regions": {
+      "teamtype": {
+       "fill": "#b3633f",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "layspace",
+     "name": "Space",
+     "tpl": {},
+     "regions": {
+      "teamtype": {
+       "fill": "#477694",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "laytime",
+     "name": "Time",
+     "tpl": {},
+     "regions": {
+      "teamtype": {
+       "fill": "#4d8261",
+       "fillA": 0.9
+      }
+     }
+    }
+   ],
+   "blend": {
+    "from": 0.08,
+    "to": 0.34
+   },
+   "created": 1796600000000,
+   "updated": 1796600000000
+  },
+  {
+   "id": "locationtpl1",
+   "name": "Location",
+   "w": 88,
+   "h": 63,
+   "radius": 3,
+   "bg": "#ffffff",
+   "grid": 1,
+   "regions": [
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 58,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "locframe",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "frame",
+     "keyAuto": true,
+     "kind": "shape",
+     "label": "Frame",
+     "radius": 2,
+     "shape": "round",
+     "source": "fixed",
+     "stroke": "#1b1b1b",
+     "strokeW": 0.8,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 83,
+     "x": 2.5,
+     "y": 2.5
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 44,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "locbg",
+     "image": {
+      "fit": "cover",
+      "ref": {
+       "url": "images/backgrounds/bg-shimmer-dark.jpg"
+      }
+     },
+     "key": "background",
+     "keyAuto": true,
+     "kind": "image",
+     "label": "Background",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "#1b1b1b",
+     "strokeW": 0.4,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 78,
+     "x": 5,
+     "y": 12.5,
+     "tintable": true,
+     "tintMode": "soft"
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 44,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "locart",
+     "image": {
+      "fit": "cover",
+      "ref": null,
+      "align": "center",
+      "valign": "middle"
+     },
+     "key": "art",
+     "keyAuto": true,
+     "kind": "image",
+     "label": "Art",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Sample text",
+      "size": 9,
+      "valign": "top"
+     },
+     "w": 78,
+     "x": 5,
+     "y": 12.5,
+     "movable": true
+    },
+    {
+     "fill": "#0b0d12",
+     "fillA": 0.8,
+     "h": 44,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "locpanel",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "rules_panel",
+     "keyAuto": true,
+     "kind": "shape",
+     "label": "Rules panel",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "**Action** {Soul}{Soul} — At the start of your turn, heal 6 damage from Wolverine.\n\n> The best there is at what he does.",
+      "size": 8.5,
+      "valign": "top"
+     },
+     "w": 47,
+     "x": 5,
+     "y": 12.5,
+     "blur": 1.0,
+     "fade": {
+      "type": "right",
+      "to": 0,
+      "start": 0.58,
+      "end": 1
+     }
+    },
+    {
+     "fill": "#1b1b1b",
+     "fillA": 0.8,
+     "h": 5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "loctype",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "type",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Type",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1.2,
+      "paraGap": 0,
+      "sample": "Location {-} New York",
+      "size": 9,
+      "valign": "middle",
+      "effect": "shadow",
+      "effectColor": "#000000",
+      "effectSize": 0.3
+     },
+     "w": 47,
+     "x": 5,
+     "y": 14.6,
+     "fade": {
+      "type": "right",
+      "to": 0,
+      "start": 0.45,
+      "end": 1
+     }
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 35.6,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "locrules",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "rules",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Rules",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": false,
+      "color": "#f4f4f4",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 1.4,
+      "paraGap": 0,
+      "sample": "**While here** your characters get +1 Health.\n\n**Plan** {Mind} {-} Move one of your characters here from your base.",
+      "size": 8,
+      "valign": "top",
+      "effect": "shadow",
+      "effectColor": "#000000",
+      "effectSize": 0.35
+     },
+     "w": 37,
+     "x": 5,
+     "y": 20.2
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 3,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "loctag",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "badge",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Type badge",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "fixed",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#6b675f",
+      "content": "LOCATION",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "MBS-044",
+      "size": 6.5,
+      "valign": "middle",
+      "effect": "none"
+     },
+     "w": 28,
+     "x": 5.6,
+     "y": 56.7
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 3.2,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "loccode",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "code",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Code",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "center",
+      "bold": false,
+      "color": "#8a867e",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Roboto",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0,
+      "paraGap": 0,
+      "sample": "MBS-044",
+      "size": 5.5,
+      "valign": "middle"
+     },
+     "w": 19,
+     "x": 34.5,
+     "y": 56.6
+    },
+    {
+     "fill": "",
+     "fillA": 1,
+     "h": 9.5,
+     "hidden": false,
+     "hideEmpty": false,
+     "id": "locname",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "name",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Name",
+     "radius": 1.5,
+     "shape": "rect",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "left",
+      "bold": true,
+      "color": "#161616",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 8,
+      "pad": 1,
+      "paraGap": 0,
+      "sample": "Avengers Tower",
+      "size": 15,
+      "valign": "middle",
+      "effect": "outline",
+      "effectColor": "#ffffff",
+      "effectSize": 0.35
+     },
+     "w": 60,
+     "x": 5,
+     "y": 2.5
+    },
+    {
+     "fill": "#1b1b1b",
+     "fillA": 1,
+     "h": 7,
+     "hidden": false,
+     "hideEmpty": true,
+     "id": "locpoints",
+     "image": {
+      "fit": "cover",
+      "ref": null
+     },
+     "key": "points",
+     "keyAuto": true,
+     "kind": "text",
+     "label": "Points",
+     "radius": 1.2,
+     "shape": "round",
+     "source": "field",
+     "stroke": "",
+     "strokeW": 0.3,
+     "text": {
+      "align": "center",
+      "bold": true,
+      "color": "#ffffff",
+      "content": "Text",
+      "def": "",
+      "fit": true,
+      "font": "Barlow Condensed",
+      "italic": false,
+      "lh": 1.15,
+      "min": 5,
+      "pad": 0.5,
+      "paraGap": 0,
+      "sample": "",
+      "size": 13,
+      "valign": "middle"
+     },
+     "w": 11,
+     "x": 72,
+     "y": 4.2
+    }
+   ],
+   "layouts": [
+    {
+     "id": "laymind",
+     "name": "Mind",
+     "tpl": {},
+     "regions": {
+      "loctype": {
+       "fill": "#9c7c4c",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "laypower",
+     "name": "Power",
+     "tpl": {},
+     "regions": {
+      "loctype": {
+       "fill": "#785380",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "layreality",
+     "name": "Reality",
+     "tpl": {},
+     "regions": {
+      "loctype": {
+       "fill": "#a3463b",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "laysoul",
+     "name": "Soul",
+     "tpl": {},
+     "regions": {
+      "loctype": {
+       "fill": "#b3633f",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "layspace",
+     "name": "Space",
+     "tpl": {},
+     "regions": {
+      "loctype": {
+       "fill": "#477694",
+       "fillA": 0.9
+      }
+     }
+    },
+    {
+     "id": "laytime",
+     "name": "Time",
+     "tpl": {},
+     "regions": {
+      "loctype": {
+       "fill": "#4d8261",
+       "fillA": 0.9
+      }
+     }
+    }
+   ],
+   "blend": {
+    "from": 0.08,
+    "to": 0.34
+   },
+   "created": 1796600000000,
+   "updated": 1796600000000
   }
  ],
  "cards": [

@@ -43,6 +43,20 @@ style: Soft, Colour, Rich, Dark or Light). **Each card can move and resize this 
 lets you drag the picture on the card and scroll over it to resize, with a Size slider and
 Reset in the form. Full Art v3 has both: the background tints, the character moves.
 
+## Two-colour cards
+
+Pick a **Blend into** layout on a card (next to Layout) and the card fades from its first
+layout's colours into the second's, left to right, like a multicolour card. Where the fade
+happens is set per template (Design, with nothing selected: *Two-colour cards*). When
+importing rows, a Layout cell of `Mind/Power` makes a blend.
+
+## Card types
+
+Character — Full Art v3 plus, in the same style: **Armament**, **Suit**, **Transformation**
+(black border and a type badge, with Strength/Health), **Event** (stone cost at the top right,
+no stats), and landscape **Objective**, **Team** and **Location**. All share the six colour
+layouts, a tintable background and a movable art box.
+
 ## Where things are saved
 
 Everything you make is saved in your own browser (IndexedDB), pictures included.

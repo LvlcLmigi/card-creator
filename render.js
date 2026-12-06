@@ -953,6 +953,30 @@
   };
 
   // Render a card to a new canvas at a given dpi.
+  // Two-colour cards: the card drawn with layout A, then again with layout B, and B faded in
+  // from left to right across the middle of the card, the way multicolour cards blend.
+  // Whatever both layouts share (text, art) lines up exactly, so only the differences blend.
+  CF.BLEND = { from: 0.28, to: 0.72 };
+  CF.renderBlend = function (ctx, base, layA, layB, opts) {
+    const ta = CF.applyLayout(base, layA);
+    if (!layB || layB === layA || !(base.layouts || []).some((l) => l.id === layB)) return CF.renderCard(ctx, ta, opts);
+    const info = CF.renderCard(ctx, ta, opts);
+    const W = ctx.canvas.width, H = ctx.canvas.height;
+    const m = ctx.getTransform ? ctx.getTransform() : { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
+    const oc = document.createElement('canvas'); oc.width = W; oc.height = H;
+    const o = oc.getContext('2d');
+    o.setTransform(m.a, m.b, m.c, m.d, m.e, m.f);
+    CF.renderCard(o, CF.applyLayout(base, layB), opts);
+    o.setTransform(1, 0, 0, 1, 0, 0);
+    const x0 = m.e, span = base.w * opts.pxPerMM * m.a;
+    const bl = Object.assign({}, CF.BLEND, base.blend || {});
+    const g = o.createLinearGradient(x0 + span * bl.from, 0, x0 + span * Math.max(bl.to, bl.from + 0.01), 0);
+    for (let i = 0; i <= 16; i++) { const t = i / 16; g.addColorStop(t, `rgba(0,0,0,${(t * t * (3 - 2 * t)).toFixed(4)})`); }
+    o.globalCompositeOperation = 'destination-in';
+    o.fillStyle = g; o.fillRect(0, 0, W, H);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(oc, 0, 0); ctx.restore();
+    return info;
+  };
   CF.cardCanvas = function (tpl, values, dpi) {
     const ppm = dpi / 25.4;
     const c = document.createElement('canvas');

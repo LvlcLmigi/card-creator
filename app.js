@@ -456,7 +456,7 @@ function renderStage() {
   if (S.mode === 'cards') values = card() ? card().values : {};
   else if (S.previewCard) { const pc = S.cards.find((c) => c.id === S.previewCard); values = pc ? pc.values : null; }
   const design = S.mode === 'design' && !values;
-  S.info = CF.renderCard(ctx, t, { pxPerMM: z * dpr, values, design, placeholders: true });
+  S.info = S.mode === 'cards' && card() ? drawCard(ctx, card(), null, { pxPerMM: z * dpr, values, design, placeholders: true }) : CF.renderCard(ctx, t, { pxPerMM: z * dpr, values, design, placeholders: true });
   if (S.mode === 'design' && S.showGrid) drawGrid(ctx, t, z * dpr);
   renderOverlay();
   refreshLayNote();
@@ -738,7 +738,7 @@ function fillCardList(q) {
   });
   thumbsDirty();
 }
-const rowText = (c, t) => `${esc(cardLabel(c, t))}<br><span class="meta">${layoutById(t, c.layout) ? esc(layoutById(t, c.layout).name) + ' · ' : ''}${fieldRegions(t).filter((r) => !CF.isEmpty(c.values[r.key])).length} of ${fieldRegions(t).length} fields</span>`;
+const rowText = (c, t) => `${esc(cardLabel(c, t))}<br><span class="meta">${layoutName(c, t) ? esc(layoutName(c, t)) + ' · ' : ''}${fieldRegions(t).filter((r) => !CF.isEmpty(c.values[r.key])).length} of ${fieldRegions(t).length} fields</span>`;
 let thumbTimer = 0;
 function thumbsDirty() {
   clearTimeout(thumbTimer);
@@ -749,7 +749,7 @@ function thumbsDirty() {
       if (!c || !cv) return;
       const nm = $('.nm', li), txt = rowText(c, t); if (nm && nm.innerHTML !== txt) nm.innerHTML = txt;
       const ctx = cv.getContext('2d'); ctx.clearRect(0, 0, cv.width, cv.height);
-      CF.renderCard(ctx, tplFor(c, t), { pxPerMM: cv.width / t.w, values: c.values, design: false });
+      drawCard(ctx, c, t, { pxPerMM: cv.width / t.w, values: c.values, design: false });
     });
   }, 250);
 }
@@ -777,14 +777,17 @@ function deleteLayout() {
   const b = real(tpl()), L = curLayout(); if (!L) return;
   const i = b.layouts.indexOf(L);
   const users = S.cards.filter((c) => c.templateId === b.id && c.layout === L.id);
+  const blends = S.cards.filter((c) => c.templateId === b.id && c.layout2 === L.id);
   S.view = null; b.layouts.splice(i, 1);
   users.forEach((c) => { delete c.layout; saveCard(c); });
+  blends.forEach((c) => { delete c.layout2; saveCard(c); });
   S.layout = null; S.sel = null;
   saveTpl(b); commit(true); renderAll();
   toast(`Deleted the ${L.name} layout${users.length ? `; ${users.length} card${users.length > 1 ? 's' : ''} now use Base` : ''}`, () => {
     const t2 = baseTpl(); if (!t2) return;
     t2.layouts = t2.layouts || []; t2.layouts.splice(i, 0, L);
     users.forEach((c) => { c.layout = L.id; saveCard(c); });
+    blends.forEach((c) => { c.layout2 = L.id; saveCard(c); });
     saveTpl(t2); commit(true); S.layout = L.id; S.view = null; renderAll();
   });
 }
@@ -1364,7 +1367,11 @@ function renderCardSettings() {
   </div>
   <div class="sec"><h3>Fields cards fill in</h3>${fieldRegions(t).length ? `<ul class="layers">${fieldRegions(t).map((r) => `<li class="layer" data-id="${r.id}"><span class="k">${KIND_TAG[r.kind]}</span><span class="nm">${esc(r.label)}<br><span class="sub">${esc(r.key)}</span></span></li>`).join('')}</ul>`
       : '<p class="hint">None yet. Draw a text or image box: by default it changes per card.</p>'}</div>
-  <div class="sec"><h3>Shortcuts</h3><p class="hint">V select · T text · I image · R shape · Del delete · ${MOD}+D duplicate · ${MOD}+Z undo · arrows nudge (Shift for more) · [ ] layer order · double-click a box to edit its text</p></div>`;
+  <div class="sec"><h3>Shortcuts</h3><p class="hint">V select · T text · I image · R shape · Del delete · ${MOD}+D duplicate · ${MOD}+Z undo · arrows nudge (Shift for more) · [ ] layer order · double-click a box to edit its text</p></div>  ${layoutsOf(t).length > 1 ? `<div class="sec"><h3>Two-colour cards</h3>
+    <p class="hint">A card with a second layout fades from its first colour into the second, left to right, between these two points.</p>
+    <div class="grid2 fld"><div><label class="f">Starts at</label>${rangeHTML('blend.from', (t.blend && t.blend.from) ?? 0.28, 0, 1, 0.01, pct)}</div><div><label class="f">Ends at</label>${rangeHTML('blend.to', (t.blend && t.blend.to) ?? 0.72, 0, 1, 0.01, pct)}</div></div>
+  </div>` : ''}
+`;
   bindInspector(R, t);
   $$('#unitSeg button', R).forEach((b) => b.onclick = () => { S.settings.unit = b.dataset.v; saveSettings(); renderRight(); });
   $('#tName').oninput = (e) => { t.name = e.target.value || 'Untitled'; renderTop(); commit(false); };
@@ -1492,7 +1499,8 @@ function renderCardForm() {
       <button class="btn icon ghost" id="cDup" title="Duplicate card" aria-label="Duplicate card"><svg width="15" height="15" viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
       <button class="btn icon ghost" id="cDel" title="Delete card" aria-label="Delete card"><svg width="15" height="15" viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.7 9h5.6l.7-9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></h3>
     ${S.templates.length > 1 ? `<div class="fld"><label class="f" for="cTpl">Template</label><select id="cTpl">${S.templates.map((x) => `<option value="${x.id}"${x.id === c.templateId ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>` : ''}
-    ${layoutsOf(t).length ? `<div class="fld"><label class="f" for="cLayout">Layout</label><select id="cLayout"><option value="">Base</option>${layoutsOf(t).map((l) => `<option value="${l.id}"${c.layout === l.id ? ' selected' : ''}>${esc(l.name)}</option>`).join('')}</select></div>` : ''}
+    ${layoutsOf(t).length ? `<div class="fld"><label class="f" for="cLayout">Layout</label><select id="cLayout"><option value="">Base</option>${layoutsOf(t).map((l) => `<option value="${l.id}"${c.layout === l.id ? ' selected' : ''}>${esc(l.name)}</option>`).join('')}</select></div>
+      <div class="fld"><label class="f" for="cLayout2">Blend into <span class="muted">— a second colour, left to right</span></label><select id="cLayout2"><option value="">No blend</option>${layoutsOf(t).filter((l) => l.id !== c.layout).map((l) => `<option value="${l.id}"${c.layout2 === l.id ? ' selected' : ''}>${esc(l.name)}</option>`).join('')}</select></div>` : ''}
     ${fr.length ? '' : '<p class="hint">This template has nothing that changes per card. In Design, set a box to “Changes per card”.</p>'}
     ${fr.map((r) => r.kind === 'image'
       ? `<div class="fld" data-key="${esc(r.key)}"><label class="f">${esc(r.label)}${hiddenHere(c, r)}</label>${imgFieldHTML('img_' + r.id, c.values[r.key])}${picExtrasHTML(c, r)}</div>`
@@ -1510,7 +1518,9 @@ function renderCardForm() {
     // fields carry over by key; anything the new template lacks is kept on the card, just not shown
     const gone = fieldRegions(from).filter((r) => !CF.isEmpty(c.values[r.key]) && !fieldRegions(to).some((q) => q.key === r.key)).map((r) => r.label);
     c.templateId = to.id;
-    if (c.layout && !layoutById(to, c.layout)) { const L = layoutById(from, c.layout); const same = L && layoutsOf(to).find((l) => l.name === L.name); if (same) c.layout = same.id; else delete c.layout; }
+    for (const k of ['layout', 'layout2']) {
+      if (c[k] && !layoutById(to, c[k])) { const L = layoutById(from, c[k]); const same = L && layoutsOf(to).find((l) => l.name === L.name); if (same) c[k] = same.id; else delete c[k]; }
+    }
     saveCard(c);
     S.tplId = to.id; S.settings.lastTpl = to.id; saveSettings(); S.layout = null; S.view = null; hReset();
     renderAll();
@@ -1519,7 +1529,9 @@ function renderCardForm() {
     });
   };
   const cl = $('#cLayout');
-  if (cl) cl.onchange = () => { if (cl.value) c.layout = cl.value; else delete c.layout; saveCard(c); requestRender(); thumbsDirty(); renderCardForm(); };
+  if (cl) cl.onchange = () => { if (cl.value) c.layout = cl.value; else delete c.layout; if (c.layout2 === c.layout) delete c.layout2; saveCard(c); requestRender(); thumbsDirty(); renderCardForm(); };
+  const cl2 = $('#cLayout2');
+  if (cl2) cl2.onchange = () => { if (cl2.value) c.layout2 = cl2.value; else delete c.layout2; saveCard(c); requestRender(); thumbsDirty(); };
   for (const r of fr) {
     if (r.kind === 'image') {
       bindImgField($('#img_' + r.id), () => c.values[r.key], (ref) => { if (ref) c.values[r.key] = ref; else delete c.values[r.key]; saveCard(c); renderCardForm(); requestRender(); thumbsDirty(); });
@@ -1594,6 +1606,27 @@ function movableAt(c, p) {
   }
   return null;
 }
+// Draws a card with its layout, or blended across two when it has a second one
+const isBlend = (c, t) => !!(c && c.layout2 && c.layout2 !== c.layout && layoutById(t || tpl(), c.layout2));
+function drawCard(ctx, c, t, opts) {
+  const b = real(t || tpl());
+  if (isBlend(c, b)) { syncView(); return CF.renderBlend(ctx, b, c.layout, c.layout2, opts); }
+  return CF.renderCard(ctx, tplFor(c, t), opts);
+}
+async function cardReady(c, t) {
+  await readyToDraw(tplFor(c, t), c.values);
+  if (isBlend(c, real(t || tpl()))) await readyToDraw(CF.applyLayout(real(t || tpl()), c.layout2), c.values);
+}
+function cardToCanvas(c, t, dpi) {
+  const b = real(t || tpl()), ppm = dpi / 25.4;
+  const cv = document.createElement('canvas'); cv.width = Math.round(b.w * ppm); cv.height = Math.round(b.h * ppm);
+  drawCard(cv.getContext('2d'), c, t, { pxPerMM: ppm, values: c.values, design: false });
+  return cv;
+}
+const layoutName = (c, t) => {
+  const a = layoutById(t, c.layout), b = isBlend(c, t) ? layoutById(t, c.layout2) : null;
+  return a || b ? `${a ? a.name : 'Base'}${b ? ' / ' + b.name : ''}` : '';
+};
 function hiddenHere(c, r) {
   if (!c.layout) return '';
   const e = tplFor(c).regions.find((x) => x.id === r.id);
@@ -1815,7 +1848,12 @@ function importDialog() {
       const c = { id: uid(), templateId: t.id, values: {}, created: base + i, order: base + i };
       map.forEach((k, j) => {
         if (!k || row[j] == null || row[j] === '') return;
-        if (k === '__layout') { const L = layoutsOf(t).find((l) => norm(l.name) === norm(row[j])); if (L) c.layout = L.id; else unknown.add(String(row[j])); return; }
+        if (k === '__layout') {
+          // "Mind" or, for a blend, "Mind/Power"
+          const parts = String(row[j]).split(/\s*[\/+&]\s*/).filter(Boolean).slice(0, 2);
+          parts.forEach((p, n) => { const L = layoutsOf(t).find((l) => norm(l.name) === norm(p)); if (L) c[n ? 'layout2' : 'layout'] = L.id; else unknown.add(p); });
+          return;
+        }
         c.values[k] = row[j];
       });
       S.cards.push(c); saveCard(c); made.push(c);
@@ -1849,9 +1887,8 @@ async function readyToDraw(t, values) {
   CF.clearFontCache();
 }
 async function cardPng(t, c, dpi) {
-  t = tplFor(c, t);
-  await readyToDraw(t, c.values);
-  const cv = CF.cardCanvas(t, c.values, dpi);
+  await cardReady(c, t);
+  const cv = cardToCanvas(c, t, dpi);
   return new Promise((r) => cv.toBlob(r, 'image/png'));
 }
 const fileName = (c, t) => (slug(cardLabel(c, t)) || 'card') + '.png';
@@ -1922,9 +1959,8 @@ function printDialog() {
         if (!k && o.marks) cropMarks(doc, L, t);
         setSave(`Rendering ${i + 1} of ${list.length}…`);
         if (!cache.has(c.id)) {
-          const tc = tplFor(c, t);
-          await readyToDraw(tc, c.values);
-          const cv = CF.cardCanvas(tc, c.values, 300);
+          await cardReady(c, t);
+          const cv = cardToCanvas(c, t, 300);
           const flat = document.createElement('canvas'); flat.width = cv.width; flat.height = cv.height;
           const fx = flat.getContext('2d'); fx.fillStyle = '#ffffff'; fx.fillRect(0, 0, flat.width, flat.height); fx.drawImage(cv, 0, 0);
           cache.set(c.id, flat.toDataURL('image/jpeg', 0.93));
