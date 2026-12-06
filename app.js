@@ -574,9 +574,12 @@ $('#redoBtn').onclick = redo;
 
 $('#tplBtn').onclick = (e) => {
   const items = [{ head: 'Templates' }];
-  S.templates.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach((t) => items.push({
-    label: t.name, hint: `${cardsOf(t).length} cards`, on: t.id === S.tplId, action: () => openTemplate(t.id),
+  // hidden templates stay out of the list (the open one still shows, so you can see where you are)
+  S.templates.filter((t) => !t.shelved || t.id === S.tplId).sort((a, b) => a.name.localeCompare(b.name)).forEach((t) => items.push({
+    label: t.name, hint: (t.shelved ? 'hidden · ' : '') + `${cardsOf(t).length} cards`, on: t.id === S.tplId, action: () => openTemplate(t.id),
   }));
+  const shelved = S.templates.filter((t) => t.shelved);
+  if (shelved.length) items.push({ label: `Hidden templates (${shelved.length})…`, action: hiddenTemplatesDialog });
   const extra = ((siteLibrary && siteLibrary.templates) || []).filter((x) => !S.templates.some((y) => y.id === x.id));
   if (extra.length) {
     items.push('-', { head: 'From the site’s library' });
@@ -591,6 +594,9 @@ $('#tplBtn').onclick = (e) => {
   }
   items.push('-', { label: 'New template…', action: newTemplateDialog });
   if (tpl()) {
+    const cur = baseTpl();
+    items.push(cur.shelved ? { label: 'Show this template in the list', action: () => shelveTemplate(cur, false) }
+      : { label: 'Hide this template from the list', action: () => shelveTemplate(cur, true) });
     items.push({ label: 'Duplicate this template', action: duplicateTemplate });
     items.push({ label: 'Delete this template', danger: true, action: deleteTemplate });
   }
@@ -608,8 +614,29 @@ function addLibraryTemplate(x) {
   openTemplate(t.id);
   toast(extra.length ? `Added “${t.name}” with ${extra.length} cards` : `Added “${t.name}”. To move a card onto it, use the Template menu on the card.`);
 }
+// Hiding only keeps a template out of the chooser: it and its cards stay, and can be opened from "Hidden templates…"
+function shelveTemplate(t, on) {
+  syncView();
+  if (on) t.shelved = true; else delete t.shelved;
+  saveTpl(t); renderAll();
+  toast(on ? `Hid “${t.name}” from the template list` : `“${t.name}” is back in the template list`, () => shelveTemplate(t, !on));
+}
+function hiddenTemplatesDialog() {
+  const all = S.templates.slice().sort((a, b) => (!!a.shelved - !!b.shelved) || a.name.localeCompare(b.name));
+  const sh = openModal('Templates in the list', `<p class="hint">Untick a template to hide it from the template list. Hidden templates and their cards are kept. Nothing is deleted.</p>
+    <div class="tplshelf">${all.map((t) => `<div class="row"><label class="check"><input type="checkbox" data-id="${t.id}"${t.shelved ? '' : ' checked'}> ${esc(t.name)}</label>
+      <span class="muted">${cardsOf(t).length} cards</span><button class="btn ghost small" data-open="${t.id}">Open</button></div>`).join('')}</div>`,
+    [{ label: 'Done', primary: true, action: closeModal }]);
+  $$('input[data-id]', sh).forEach((b) => b.onchange = () => {
+    const t = S.templates.find((x) => x.id === b.dataset.id); if (!t) return;
+    if (b.checked) delete t.shelved; else t.shelved = true;
+    saveTpl(t); renderAll();
+  });
+  $$('[data-open]', sh).forEach((b) => b.onclick = () => { closeModal(); openTemplate(b.dataset.open); });
+}
 function updateLibraryTemplate(x, old) {
   const t = clone(x); t.updated = Date.now();
+  if (old.shelved) t.shelved = true;
   S.templates = S.templates.map((y) => (y === old ? t : y)); saveTpl(t);
   openTemplate(t.id);
   toast(`Updated “${t.name}” to the site’s version`, () => {
@@ -1513,7 +1540,7 @@ function renderCardForm() {
   R.innerHTML = `<div class="sec"><h3>${esc(cardLabel(c, t))}<span class="grow"></span>
       <button class="btn icon ghost" id="cDup" title="Duplicate card" aria-label="Duplicate card"><svg width="15" height="15" viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
       <button class="btn icon ghost" id="cDel" title="Delete card" aria-label="Delete card"><svg width="15" height="15" viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.7 9h5.6l.7-9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></h3>
-    ${S.templates.length > 1 ? `<div class="fld"><label class="f" for="cTpl">Template</label><select id="cTpl">${S.templates.map((x) => `<option value="${x.id}"${x.id === c.templateId ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>` : ''}
+    ${S.templates.length > 1 ? `<div class="fld"><label class="f" for="cTpl">Template</label><select id="cTpl">${S.templates.filter((x) => !x.shelved || x.id === c.templateId).map((x) => `<option value="${x.id}"${x.id === c.templateId ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>` : ''}
     ${layoutsOf(t).length ? `<div class="fld"><label class="f" for="cLayout">Layout</label><select id="cLayout"><option value="">Base</option>${layoutsOf(t).map((l) => `<option value="${l.id}"${c.layout === l.id ? ' selected' : ''}>${esc(l.name)}</option>`).join('')}</select></div>
       <div class="fld"><label class="f" for="cLayout2">Blend into <span class="muted">— a second colour, left to right</span></label><select id="cLayout2"><option value="">No blend</option>${layoutsOf(t).filter((l) => l.id !== c.layout).map((l) => `<option value="${l.id}"${c.layout2 === l.id ? ' selected' : ''}>${esc(l.name)}</option>`).join('')}</select></div>` : ''}
     ${fr.length ? '' : '<p class="hint">This template has nothing that changes per card. In Design, set a box to “Changes per card”.</p>'}
