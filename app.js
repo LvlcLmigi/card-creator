@@ -755,11 +755,12 @@ function renderLeft() {
     }
   } else {
     const cs = cardsOf(t);
-    L.innerHTML = `<div class="sec"><div class="row"><button class="btn primary" id="newCard">New card</button><button class="btn nf" id="importRows" title="Add cards from spreadsheet rows">Import</button></div>
+    L.innerHTML = `<div class="sec"><div class="row"><button class="btn primary" id="newCard">New card</button><button class="btn nf" id="importRows" title="Add cards from spreadsheet rows">Import</button>${cs.length ? '<button class="btn icon" id="copyCards" title="Copy or move cards into another template" aria-label="Copy or move cards into another template"><svg width="15" height="15" viewBox="0 0 16 16"><rect x="1.5" y="3" width="6" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 7.5h5.5M12 5l2.5 2.5L12 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : ''}</div>
       ${cs.length > 6 ? '<input type="search" id="cardSearch" placeholder="Search cards" style="margin-top:10px">' : ''}</div>
       ${cs.length ? `<ul class="cardlist" id="cardList"></ul>` : `<div class="sec"><p class="hint">No cards yet. Make one, or import rows from a spreadsheet: each column fills the field with the same name.</p></div>`}`;
     $('#newCard').onclick = newCard;
     $('#importRows').onclick = importDialog;
+    if ($('#copyCards')) $('#copyCards').onclick = copyCardsDialog;
     const q = $('#cardSearch');
     if (q) q.oninput = () => fillCardList(q.value);
     fillCardList('');
@@ -1503,9 +1504,85 @@ function newCard(silent) {
   setTimeout(() => { const f = $('#right textarea'); if (f) f.focus(); }, 30);
   return c;
 }
+/* copy or move cards into another template: fields go across by name, layouts by name */
+function mapLayouts(c, from, to) {
+  for (const k of ['layout', 'layout2']) {
+    if (c[k] && !layoutById(to, c[k])) { const L = layoutById(from, c[k]); const same = L && layoutsOf(to).find((l) => l.name === L.name); if (same) c[k] = same.id; else delete c[k]; }
+  }
+}
+function fieldCheck(from, to, cards) {
+  const used = fieldRegions(from).filter((r) => cards.some((c) => !CF.isEmpty(c.values[r.key])));
+  const missing = used.filter((r) => !fieldRegions(to).some((q) => q.key === r.key));
+  const lays = [...new Set(cards.flatMap((c) => [c.layout, c.layout2]).filter(Boolean))].map((id) => layoutById(from, id)).filter(Boolean);
+  const lostLays = lays.filter((L) => !layoutsOf(to).some((l) => l.name === L.name));
+  return { used, missing, lostLays };
+}
+function copyCardsDialog() {
+  const from = baseTpl(); if (!from) return;
+  const one = S.mode === 'cards' ? card() : null;
+  const all = cardsOf(from).sort((a, b) => (a.order ?? a.created) - (b.order ?? b.created));
+  if (!all.length) { toast('This template has no cards yet.'); return; }
+  const targets = S.templates.filter((t) => t.id !== from.id).sort((a, b) => (!!a.shelved - !!b.shelved) || a.name.localeCompare(b.name));
+  if (!targets.length) { toast('Make another template first.'); return; }
+  const picked = () => ($('input[name=ccWhich]:checked', sh)?.value === 'one' && one ? [one] : all);
+  const verdict = (t, cs) => { const f = fieldCheck(from, t, cs); return f.missing.length ? `${f.missing.length} field${f.missing.length > 1 ? 's' : ''} missing` : 'all fields match'; };
+  // the best match first
+  const order = targets.slice().sort((a, b) => fieldCheck(from, a, all).missing.length - fieldCheck(from, b, all).missing.length);
+  const sh = openModal('Copy cards to another template', `
+    <div class="fld"><label class="f" for="ccTo">Into</label><select id="ccTo"></select></div>
+    <div class="fld"><label class="f">Cards</label>
+      ${one ? `<label class="check"><input type="radio" name="ccWhich" value="one" checked> Just “${esc(cardLabel(one, from))}”</label>` : ''}
+      <label class="check"><input type="radio" name="ccWhich" value="all"${one ? '' : ' checked'}> All ${all.length} card${all.length > 1 ? 's' : ''} on ${esc(from.name)}</label></div>
+    <div class="fld"><label class="f">Keep the originals?</label>
+      <label class="check"><input type="radio" name="ccMode" value="copy" checked> Copy: the originals stay on ${esc(from.name)}</label>
+      <label class="check"><input type="radio" name="ccMode" value="move"> Move them</label></div>
+    <div id="ccNote" class="ccnote"></div>`,
+  [{ label: 'Cancel', action: closeModal }, { label: 'Copy', primary: true, action: () => run() }]);
+  const sel = $('#ccTo', sh), note = $('#ccNote', sh), go = $('footer .primary', sh);
+  const fillSel = () => {
+    const keep = sel.value, cs = picked();
+    sel.innerHTML = order.map((t) => `<option value="${t.id}">${esc(t.name)}${t.shelved ? ' (hidden)' : ''} — ${verdict(t, cs)}</option>`).join('');
+    if (keep) sel.value = keep;
+  };
+  const update = () => {
+    const to = S.templates.find((t) => t.id === sel.value), cs = picked(), f = fieldCheck(from, to, cs);
+    const mode = $('input[name=ccMode]:checked', sh).value;
+    go.textContent = (mode === 'move' ? 'Move ' : 'Copy ') + (cs.length > 1 ? cs.length + ' cards' : 'card');
+    note.className = 'ccnote' + (f.missing.length ? ' warn' : ' ok');
+    note.innerHTML = (f.missing.length
+      ? `<b>Not on ${esc(to.name)}:</b> ${f.missing.map((r) => esc(r.label)).join(', ')}. It stays saved on the card, just not shown there.`
+      : `<b>All ${f.used.length} fields match.</b> Everything these cards fill in has a place on ${esc(to.name)}.`)
+      + (f.lostLays.length ? `<br>No ${f.lostLays.map((L) => '“' + esc(L.name) + '”').join(', ')} layout there, so those cards use its base look.` : '');
+  };
+  fillSel(); update();
+  sel.onchange = update;
+  $$('input[name=ccWhich]', sh).forEach((r) => r.onchange = () => { fillSel(); update(); });
+  $$('input[name=ccMode]', sh).forEach((r) => r.onchange = update);
+  function run() {
+    const to = S.templates.find((t) => t.id === sel.value); if (!to) return;
+    const cs = picked(), move = $('input[name=ccMode]:checked', sh).value === 'move';
+    let top = Math.max(0, ...cardsOf(to).map((x) => x.order ?? x.created));
+    const before = cs.map((c) => clone(c)), made = [];
+    for (const c of cs) {
+      const n = move ? c : clone(c);
+      if (!move) { n.id = uid(); n.created = Date.now(); S.cards.push(n); made.push(n); }
+      n.templateId = to.id; n.order = ++top; mapLayouts(n, from, to); saveCard(n);
+    }
+    closeModal();
+    const fromId = from.id, firstId = (move ? cs[0] : made[0]).id;
+    S.tplId = to.id; S.settings.lastTpl = to.id; saveSettings(); S.layout = null; S.view = null; S.mode = 'cards'; S.cardId = firstId; hReset();
+    renderAll();
+    toast(`${move ? 'Moved' : 'Copied'} ${cs.length > 1 ? cs.length + ' cards' : cardLabel(cs[0], to)} to ${to.name}`, () => {
+      if (move) before.forEach((b) => { const c = S.cards.find((x) => x.id === b.id); Object.assign(c, b); saveCard(c); });
+      else { S.cards = S.cards.filter((x) => !made.includes(x)); made.forEach((n) => Store.del('cards', n.id)); }
+      S.tplId = fromId; S.view = null; S.cardId = before[0].id; hReset(); renderAll();
+    });
+  }
+}
 function cardMenu(anchor) {
   openItems(anchor, [
     { label: 'Duplicate card', action: duplicateCard },
+    { label: 'Copy to another template…', action: copyCardsDialog },
     { label: 'Delete card', danger: true, action: deleteCard },
   ]);
 }
@@ -1538,6 +1615,7 @@ function renderCardForm() {
   }
   const fr = fieldRegions(t);
   R.innerHTML = `<div class="sec"><h3>${esc(cardLabel(c, t))}<span class="grow"></span>
+      <button class="btn icon ghost" id="cCopy" title="Copy to another template" aria-label="Copy to another template"><svg width="15" height="15" viewBox="0 0 16 16"><rect x="1.5" y="3" width="6" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 7.5h5.5M12 5l2.5 2.5L12 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="btn icon ghost" id="cDup" title="Duplicate card" aria-label="Duplicate card"><svg width="15" height="15" viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
       <button class="btn icon ghost" id="cDel" title="Delete card" aria-label="Delete card"><svg width="15" height="15" viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.7 9h5.6l.7-9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></h3>
     ${S.templates.length > 1 ? `<div class="fld"><label class="f" for="cTpl">Template</label><select id="cTpl">${S.templates.filter((x) => !x.shelved || x.id === c.templateId).map((x) => `<option value="${x.id}"${x.id === c.templateId ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>` : ''}
@@ -1552,6 +1630,7 @@ function renderCardForm() {
   </div>`;
   bindPicExtras($('#right'), c);
   $('#cDup').onclick = duplicateCard;
+  $('#cCopy').onclick = copyCardsDialog;
   $('#cDel').onclick = deleteCard;
   const ct = $('#cTpl');
   if (ct) ct.onchange = () => {
@@ -1560,9 +1639,7 @@ function renderCardForm() {
     // fields carry over by key; anything the new template lacks is kept on the card, just not shown
     const gone = fieldRegions(from).filter((r) => !CF.isEmpty(c.values[r.key]) && !fieldRegions(to).some((q) => q.key === r.key)).map((r) => r.label);
     c.templateId = to.id;
-    for (const k of ['layout', 'layout2']) {
-      if (c[k] && !layoutById(to, c[k])) { const L = layoutById(from, c[k]); const same = L && layoutsOf(to).find((l) => l.name === L.name); if (same) c[k] = same.id; else delete c[k]; }
-    }
+    mapLayouts(c, from, to);
     saveCard(c);
     S.tplId = to.id; S.settings.lastTpl = to.id; saveSettings(); S.layout = null; S.view = null; hReset();
     renderAll();
