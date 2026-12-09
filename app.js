@@ -2052,7 +2052,10 @@ async function exportBackup() {
   const out = { app: 'card-foundry', version: 1, saved: new Date().toISOString(), templates: clone(S.templates), cards: clone(S.cards), symbols: clone(S.symbols), settings: clone(S.settings) };
   // put every picture inside the file, so the backup stands on its own
   const fix = async (o, k) => { if (o && o[k] && (o[k].asset || o[k].local || o[k].url)) o[k] = await refToData(o[k]); };
-  for (const t of out.templates) for (const r of t.regions) await fix(r.image, 'ref');
+  for (const t of out.templates) {
+    for (const r of t.regions) await fix(r.image, 'ref');
+    for (const L of t.layouts || []) for (const ov of Object.values(L.regions || {})) if (ov) await fix(ov.image, 'ref');   // pictures a layout swaps in
+  }
   for (const c of out.cards) for (const k of Object.keys(c.values)) if (c.values[k] && typeof c.values[k] === 'object') await fix(c.values, k);
   for (const s of out.symbols) await fix(s, 'ref');
   for (const f of out.settings.fonts || []) await fix(f, 'ref');
@@ -2068,7 +2071,10 @@ async function importBackup() {
     if (!o || !o[k] || !o[k].data || (!Store.assets && Store.mode !== 'idb')) return;
     try { const b = await (await fetch(o[k].data)).blob(); o[k] = await Store.keepBlob(b); } catch { /* keep inline */ }
   };
-  for (const t of data.templates || []) for (const r of t.regions) await up(r.image, 'ref');
+  for (const t of data.templates || []) {
+    for (const r of t.regions) await up(r.image, 'ref');
+    for (const L of t.layouts || []) for (const ov of Object.values(L.regions || {})) if (ov) await up(ov.image, 'ref');
+  }
   for (const c of data.cards || []) for (const k of Object.keys(c.values || {})) if (c.values[k] && typeof c.values[k] === 'object') await up(c.values, k);
   for (const s of data.symbols || []) await up(s, 'ref');
   const merge = (list, incoming, coll) => { for (const x of incoming || []) { const i = list.findIndex((y) => y.id === x.id); if (i >= 0) list[i] = x; else list.push(x); Store.put(coll, x); } };
